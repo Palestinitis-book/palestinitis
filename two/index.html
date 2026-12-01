@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+<title>Palestinitis 2</title>
+<meta name="description" content="Palestinitis 2: the festering wound. Antisemitism in Britain after the hostages came home. Work in progress.">
+<meta property="og:title" content="Palestinitis 2">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://palestinitis-book.github.io/palestinitis/two/">
+<meta property="og:description" content="The festering wound: antisemitism in Britain after the hostages came home. Work in progress.">
+<meta name="author" content="Herbert Pagani">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a serious book in progress, shown to an editor
+   IDEA a book's front matter: title page, contents, a first chapter to read
+   PICTURE the title page itself, large type on a plain field, with the four-part arc drawn as a ruled contents line
+   COLOUR white paper and black ink, one deep red for the parts and marks
+   TYPE Merriweather (his existing face) for reading, Inter for small labels
+   LAYOUT sidebar contents on a laptop; on a phone the contents become a top strip */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--panel:light-dark(#f6f5f3,#1d1d1d);--ink:light-dark(#141414,#efece8);--muted:light-dark(#5f5a56,#a9a39d);--rule:light-dark(#e4e0db,#333);--red:light-dark(#a3121a,#e0565c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Merriweather,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sans{font-family:Inter,system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.theme{font:500 14px Inter,system-ui,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.theme:hover{border-color:var(--ink)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;align-self:start;padding-block:36px;max-height:100vh;overflow-y:auto}
+nav h2{font:600 13px Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
+nav ul{list-style:none;margin:0 0 22px;padding:0}
+nav li{margin:2px 0}
+nav a{display:block;text-decoration:none;font:500 15px/1.4 Inter,system-ui,sans-serif;padding:7px 10px;border-radius:6px;color:var(--ink)}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--red);font-weight:600}
+main{padding-block:44px 80px;max-width:720px}
+.view[hidden]{display:none}
+.wip{font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--muted);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 36px}
+.wip b{color:var(--ink)}
+h1{font-size:clamp(46px,8vw,84px);line-height:1.02;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+.sub{font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 10px;font-weight:300}
+.by{font:500 15px Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 40px}
+h2.t{font-size:clamp(30px,4.5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
+h3{font-size:22px;line-height:1.3;margin:42px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--red);font-style:italic}
+.arc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);margin:8px 0 40px}
+.arc a{text-decoration:none;padding:14px 14px 4px 0;border-right:1px solid var(--rule);margin-right:14px}
+.arc a:last-child{border-right:0;margin-right:0}
+.arc .n{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--red)}
+.arc .nm{display:block;font-size:19px;font-weight:700;line-height:1.25;margin:4px 0}
+.arc .d{display:block;font:400 14px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.btn{font:600 15px Inter,system-ui,sans-serif;text-decoration:none;padding:12px 18px;border-radius:8px;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.part{margin:48px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.part .n{font:600 13px Inter,system-ui,sans-serif;color:var(--red);margin:0}
+.part h3{margin:4px 0 6px;font-size:26px}
+.part>p{color:var(--muted);font-size:16px}
+.ch{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.ch .num{font:700 22px Merriweather,serif;color:var(--muted);line-height:1.3}
+.ch h4{margin:0;font-size:20px;line-height:1.35}
+.ch p{margin:6px 0 10px;font-size:16px;line-height:1.6}
+.st{display:inline-block;font:600 12px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:3px;white-space:nowrap;border:1px solid var(--rule);color:var(--muted)}
+.st.d{border-color:var(--red);color:var(--red)}
+.ch ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ch li{font:400 13.5px Inter,system-ui,sans-serif;background:var(--panel);border-radius:6px;padding:4px 9px}
+.front{padding:22px 0;border-bottom:1px solid var(--rule)}
+.side{font:400 15px/1.6 Inter,system-ui,sans-serif;background:var(--panel);border-radius:8px;padding:16px 18px;margin:26px 0}
+.side p{margin:0}
+.card{background:var(--panel);border-radius:10px;padding:26px}
+.mail{font:600 18px Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.kicker{font:600 13px Inter,system-ui,sans-serif;color:var(--red);margin:0 0 6px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font:500 15px Inter,system-ui,sans-serif}
+.read{font:600 14px Inter,system-ui,sans-serif;color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:26px 0 8px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.yrs{display:flex;flex-wrap:wrap;gap:6px}
+.yrs button{font:600 14px Inter,system-ui,sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:38px}
+.yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{font:500 14px Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+.sel select{font:500 15px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px}
+.cnt{margin:0;font-size:14px;color:var(--muted)}
+.yh{font-size:26px;margin:34px 0 4px;color:var(--red)}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ev .dt{font:600 14px/1.5 Inter,system-ui,sans-serif;color:var(--muted);padding-top:2px}
+.ev .tx{margin:0;font-size:16px;line-height:1.55}
+.ev .mt{grid-column:2;font:400 13px/1.5 Inter,system-ui,sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.ev .mt a{color:var(--muted)}
+.tag{border:1px solid var(--rule);border-radius:999px;padding:0 8px}
+.tag.u{border-color:var(--red);color:var(--red)}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .mt{grid-column:1}}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font:500 15px Inter,system-ui,sans-serif}
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-block:22px 34px;font:400 14px Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:880px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:0}
+nav{position:static;max-height:none;padding-block:14px 0;border-bottom:1px solid var(--rule)}
+nav h2{display:none}
+nav ul{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}
+nav li{flex:0 0 auto}
+nav a{white-space:nowrap;border:1px solid var(--rule)}
+
+main{padding-block:30px 60px}
+}
+@media(max-width:600px){
+body{font-size:16.5px}
+.arc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}
+.arc a:nth-child(2n){border-right:0;margin-right:0}
+.ch{grid-template-columns:32px minmax(0,1fr)}
+.ch .num{font-size:18px}
+}
+
+/* References: built at runtime from #refs-data, so they survive a restyle */
+sup.ref{font:600 .68em Inter,system-ui,sans-serif;line-height:0;margin-left:1px}
+sup.ref a{text-decoration:none;color:var(--red);padding:0 1px}
+sup.ref a:hover{text-decoration:underline}
+.refs{margin-top:48px;padding-top:8px;border-top:1px solid var(--rule)}
+.refs h3{margin-top:16px}
+.refs ol{padding-left:1.6em;font-size:.86em;line-height:1.6}
+.refs li{margin:0 0 12px;overflow-wrap:anywhere}
+.refs li::marker{font-family:Inter,system-ui,sans-serif;color:var(--muted)}
+.refs .rl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font:500 13px Inter,system-ui,sans-serif}
+.refs .rl a,.ev .cit a{color:var(--muted)}
+.refs .up{text-decoration:none;margin-right:6px;font-family:Inter,system-ui,sans-serif}
+.ev .cit{grid-column:2;margin-top:2px;font:500 13px Inter,system-ui,sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+@keyframes hl{from{background:color-mix(in srgb,var(--red) 22%,transparent)}to{background:transparent}}
+.hl{animation:hl 2.4s ease-out}
+.dl{padding-left:1.2em}
+.dl li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Palestinitis 2</a>
+  <button class="theme" id="theme" type="button">Dark mode</button>
+</header>
+
+<div class="wrap">
+  <nav aria-label="Book">
+    <h2>Book two</h2>
+    <ul>
+      <li><a href="#home">About the book</a></li>
+      <li><a href="#contents">Contents</a></li>
+      <li><a href="#preface">Read the Preface</a></li>
+      <li><a href="#chronicle">The Chronicle</a></li>
+    </ul>
+    <h2>Book one</h2>
+    <ul>
+      <li><a href="../">Book one: Palestinitis</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="view" id="v-home">
+      <p class="wip"><b>Early draft.</b> The second book has only just begun. The structure below is a first proposal and will change. Please don't quote without asking.</p>
+      <h1>Palestinitis 2</h1>
+      <p class="sub">The festering wound: antisemitism in Britain after the hostages came home.</p>
+      <p class="by">Herbert Pagani</p>
+
+      <div class="arc" aria-label="The five parts">
+        <a href="#contents" data-part="p1"><span class="n">Part I</span><span class="nm">The festering wound</span><span class="d">2026: it didn't end</span></a>
+        <a href="#contents" data-part="p2"><span class="n">Part II</span><span class="nm">The body politic</span><span class="d">Politics and politicians</span></a>
+        <a href="#contents" data-part="p3"><span class="n">Part III</span><span class="nm">On the ward</span><span class="d">Work, hospital, school, street</span></a>
+        <a href="#contents" data-part="p4"><span class="n">Part IV</span><span class="nm">Fever</span><span class="d">The violence</span></a>
+        <a href="#contents" data-part="p5"><span class="n">Part V</span><span class="nm">Chronic</span><span class="d">Living with it</span></a>
+      </div>
+
+      <h3>What this book is</h3>
+      <p><a href="../"><i>Palestinitis</i></a> ended when the hostages came home. It described the symptoms of a condition: what happens when a cause becomes so consuming that its sufferers stop seeing evidence, stop feeling sympathy for Jews, and stop noticing their own contradictions. It ended by asking what recovery would look like.</p>
+      <p>This book is the answer, and the answer is that there hasn't been one. The war wound down. The condition didn't. The wound didn't close; it festered.</p>
+      <h3>Three places to look</h3>
+      <p>At the top: politics and politicians, the people with power, what they said and what they did. At the bottom: ordinary life, how Jews and Israelis are treated at work, in hospital, at school, in a taxi or a shop. And in between: the violence, which got worse after the war ended, not better.</p>
+      <p>As before, every claim will be sourced, and a dated Chronicle runs alongside the chapters. Book two's Chronicle starts in 2026, a year it shares with the first book.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="#contents">See the contents</a>
+        <a class="btn" href="#preface">Read the Preface</a>
+      </div>
+    </section>
+
+    <section class="view" id="v-contents" hidden>
+      <p class="wip"><b>Proposed outline.</b> A first structure for discussion. Nothing is written yet.</p>
+      <h2 class="t">Contents</h2>
+      <p>Five parts, fifteen chapters. The first part picks up where book one ended. Then the book looks at the top (politics), the bottom (daily life) and the violence in between, and ends by asking whether this is now permanent.</p>
+      <div class="front">
+        <h4 style="margin:0;font-size:20px">Preface: Still festering <span class="st d">First draft</span></h4>
+        <p style="margin:6px 0 0;font-size:16px">A letter to my daughters: why there had to be a second book. <a href="#preface">Read it</a>.</p>
+      </div>
+      <div id="parts"></div>
+      <div class="part">
+        <p class="n">Alongside</p>
+        <h3>The Chronicle</h3>
+        <p>A dated record from 2026 onwards, each entry with its sources, filterable by year and type. <a class="read" href="#chronicle">See the Chronicle so far →</a></p>
+      </div>
+    </section>
+
+    <section class="view" id="v-preface" hidden>
+      <p class="wip"><b>First draft.</b> Written to set the voice. Not final.</p>
+      <h2 class="t">Preface: Still festering</h2>
+      <p>Dear girls,</p>
+      <p>I thought I had finished. When the last hostage came home in January, I closed the first book the way you close a wound: clean it, stitch it, cover it, and leave it alone to heal. I had written it all down for you. I could stop.</p>
+      <p>I was wrong again. I seem to make a habit of it.</p>
+      <p>The war ended, more or less. The hatred didn't. In the first half of 2026 there were more attacks on Jews in Britain than in the same months of the year before, and the number of assaults was the highest ever recorded. Ambulances were burned. Synagogues were set on fire. Two men were stabbed on a street I know well. None of it was in Gaza. All of it was here.</p>
+      <p>So this is a second book, and a different one. The first was about a country reacting to a war. This one is about what happens once that reaction becomes normal: when it moves from the marches into Parliament, into the office, into the hospital, into the back of a taxi. A wound that won't close doesn't stay still. It spreads.</p>
+      <h3>What this book is</h3>
+      <p>It looks in three places. At the top, at the politicians, because they make the rules and set the tone. At the bottom, at ordinary life, because that's where you two will actually live it: with colleagues, doctors, teachers and shopkeepers. And in between, at the violence, because it hasn't stopped.</p>
+      <h3>How to read it</h3>
+      <p>The same way as the first. I will source everything I can, and tell you when I can't. I will get things wrong, and I want you to check me. Read other people, question them as hard as you question me, and make up your own minds.</p>
+      <p>I'd rather be writing something else. I'd rather be writing nothing at all. But you'll ask, one day, why it didn't get better. I want to have an answer ready.</p>
+      <p>Love,<br>Dad</p>
+      <div class="pn"><a href="#contents">← Contents</a><a href="#chronicle">The Chronicle →</a></div>
+    </section>
+
+    <section class="view" id="v-chronicle" hidden>
+      <p class="wip"><b>Just started.</b> Seeded with the 2026 entries from book one that fit this book. Items marked "Unconfirmed" have not yet been verified.</p>
+      <h2 class="t">The Chronicle</h2>
+      <p>A dated record from 2026 onwards: the events this book draws on, and the well-documented events around them. The occasional earlier entry is background a chapter opens with. Book one's Chronicle, covering October 2023 onwards, is <a href="../#chronicle">here</a>.</p>
+      <div class="filters">
+        <div class="yrs" id="yrs" role="group" aria-label="Year"></div>
+        <label class="sel sans">Type <select id="ctype"><option value="">All types</option></select></label>
+        <p class="cnt sans" id="ccount" aria-live="polite"></p>
+      </div>
+      <div id="chron"></div>
+    </section>
+  </main>
+
+  <footer>© Herbert Pagani. Palestinitis 2 is an early work in progress.</footer>
+</div>
+
+<script type="application/json" id="chron-data">[{"y": 2024, "d": "late Aug", "e": "Jess Phillips, then a Home Office minister, tells a Kiln Theatre audience she got through a Birmingham A&E quicker because the doctor, whom she described as Palestinian, said \"I like you. You voted for a ceasefire\"", "t": "Health", "c": [8], "s": "sourced", "l": ["https://www.jewishnews.co.uk/labour-minister-claims-she-got-preferencial-hospital-care-because-she-voted-for-gaza-ceasefire/", "https://huffingtonpost.co.uk/entry/jess-phillips-says-she-was-given-quicker-nhs-treatment-because-she-backed-gaza-ceasefire_uk_66d1c87de4b0099ccb74e846"], "n": "Background, before book two's period. Reported 30 Aug 2024 from the Daily Mail; original not yet read", "id": "e-2024-aug-jess-phillips-ae"}, {"y": 2026, "d": "26 Jan", "e": "Body of Ran Gvili, the last hostage held in Gaza, recovered: \"all of them home\"", "t": "Hostages", "c": [1], "s": "sourced", "l": ["https://www.npr.org/2026/01/26/g-s1-107340/israel-gaza-hostage-remains-hamas", "https://www.timesofisrael.com/all-of-them-home-now-body-of-last-hostage-ran-gvili-found-in-gaza-returned-to-israel/"], "n": "", "id": "e-2026-26-jan-body-of-ran-gvili"}, {"y": 2026, "d": "early 2026", "e": "Dr Aladwan charged (inviting support for Hamas; Public Order Act); trial set for March 2027", "t": "Health", "c": [8, 6], "s": "verified", "l": [], "n": "Jewish News", "id": "e-2026-early-2026-dr-aladwan-charged-inviting"}, {"y": 2026, "d": "11 Feb", "e": "CST: 3,700 antisemitic incidents in 2025, second highest ever", "t": "Streets", "c": [2], "s": "verified", "l": ["https://cst.org.uk/news/blog/2026/02/11/antisemitic-incidents-report-2025"], "n": "", "id": "e-2026-11-feb-cst-3700-antisemitic-incidents"}, {"y": 2026, "d": "13 Feb", "e": "High Court rules the Palestine Action ban unlawful (group stays proscribed pending appeal)", "t": "Police & courts", "c": [6, 3], "s": "sourced", "l": ["https://www.judiciary.uk/judgments/huda-ammori-v-secretary-of-state-for-the-home-department-4/", "https://www.timesofisrael.com/uk-high-court-rules-banning-of-anti-israel-group-palestine-action-unlawful/"], "n": "", "id": "e-2026-13-feb-high-court-rules-the"}, {"y": 2026, "d": "27 Feb", "e": "Churchill statue painted with a red triangle", "t": "Streets", "c": [12], "s": "verified", "l": [], "n": "JC", "id": "e-2026-27-feb-churchill-statue-painted-with"}, {"y": 2026, "d": "28 Feb", "e": "US and Israel strike Iran; a war of about 108 days follows", "t": "International", "c": [1, 11], "s": "sourced", "l": ["https://www.aljazeera.com/news/2026/2/28/us-israel-bomb-iran-a-timeline-of-talks-and-threats-leading-up-to-attacks", "https://tribune.com.pk/story/2613315/timeline-how-the-us-israel-war-with-iran-unfolded-over-108-days"], "n": "", "id": "e-2026-28-feb-us-and-israel-strike"}, {"y": 2026, "d": "Mar", "e": "Berg v Jones preliminary libel judgment", "t": "Police & courts", "c": [6], "s": "unconfirmed", "l": [], "n": "judiciary.uk", "id": "e-2026-mar-berg-v-jones-preliminary"}, {"y": 2026, "d": "23 Mar", "e": "Golders Green: four Hatzola ambulances torched; four young men charged", "t": "Violence", "c": [11], "s": "verified", "l": ["https://www.jewishnews.co.uk/timeline-of-recent-attacks-against-jewish-community/"], "n": "", "id": "e-2026-23-mar-golders-green-four-hatzola"}, {"y": 2026, "d": "15–18 Apr", "e": "North London arson wave: Finchley Reform Synagogue, a former Jewish charity building in Hendon, Kenton United Synagogue; Iran International's offices attacked; CST links several to Iran-linked group HAYI", "t": "Violence", "c": [11], "s": "verified", "l": [], "n": "", "id": "e-2026-15-18-apr-north-london-arson-wave"}, {"y": 2026, "d": "29 Apr", "e": "Golders Green Road: two Jewish men stabbed; declared a terrorist incident", "t": "Violence", "c": [12], "s": "verified", "l": ["https://www.jta.org/2026/08/05/global/antisemitic-incidents-in-britain-rose-21-in-first-half-of-2026-remaining-near-record-levels"], "n": "", "id": "e-2026-29-apr-golders-green-road-two"}, {"y": 2026, "d": "5 May", "e": "Four Palestine Action activists convicted over the Elbit Filton raid; one of grievous bodily harm; all six acquitted of aggravated burglary", "t": "Police & courts", "c": [6], "s": "verified", "l": ["https://www.aljazeera.com/news/2026/5/5/uk-convicts-four-palestine-action-activists-over-break-in-at-israeli-firm"], "n": "", "id": "e-2026-5-may-four-palestine-action-activists"}, {"y": 2026, "d": "~15 Jun", "e": "Appeal court backs the Palestine Action ban", "t": "Police & courts", "c": [6, 3], "s": "unconfirmed", "l": ["https://www.aljazeera.com/news/2026/6/15/what-a-uk-courts-backing-of-the-palestine-action-terror-ban-means"], "n": "", "id": "e-2026-15-jun-appeal-court-backs-the"}, {"y": 2026, "d": "Jul", "e": "UK proscribes HAYI and Iran's IRGC; £251m for Jewish community security", "t": "Politics", "c": [3, 11, 13], "s": "verified", "l": ["https://www.ibtimes.co.uk/record-surge-antisemitic-attacks-britain-2026-1812681"], "n": "", "id": "e-2026-jul-uk-proscribes-hayi-and"}, {"y": 2026, "d": "5 Aug", "e": "CST: about 1,926 incidents in Jan–Jun 2026, up 21%; assaults up 82% (a record)", "t": "Streets", "c": [2, 12], "s": "verified", "l": [], "n": "JTA / IBTimes", "id": "e-2026-5-aug-cst-about-1926-incidents"}, {"y": 2026, "d": "27 Sep", "e": "The JC reports that the UK gave asylum (2015) and later citizenship to a former bodyguard of Hamas leader Ismail Haniyeh, now accused in Germany of helping a Hamas plot against Jewish and Israeli targets; Kemi Badenoch calls it an \"appalling scandal\". Germany charges seven alleged Hamas members the same month; he is prosecuted separately", "t": "Politics", "c": [3, 11], "s": "sourced", "l": ["https://www.thejc.com/news/uk/uk-gave-asylum-to-hamas-chiefs-guard-who-went-on-to-plot-terror-attack-against-jews-uprme0o2"], "n": "Allegations, not proven. Named under anonymity order at the time", "id": "e-2026-27-sep-hamas-bodyguard-asylum"}, {"y": 2026, "d": "26 Oct", "e": "BBC agrees to pay former Storyville commissioning editor Lucie Kon more than £400,000 to settle her discrimination claim; it says her antisemitism allegations were not upheld", "t": "Work", "c": [7], "s": "verified", "l": ["https://www.itv.com/news/2026-10-26/bbc-agrees-to-pay-400000-plus-to-jewish-producer-after-antisemitism-complaint", "https://www.thejc.com/news/uk/lucie-kon-payout-bbc-racial-discrimination-yslrar82"], "n": "", "id": "e-2026-26-oct-bbc-pays-lucie-kon"}, {"y": 2026, "d": "13 Nov", "e": "Mohammed Alfatih (also Mohammed Naim), 40, the alleged former Haniyeh bodyguard, is named after Birmingham Crown Court convicts him of wounding a bailiff with a knife (Oct 2025). Germany seeks his extradition over the alleged plot (taking five pistols to Vienna); a government source blames \"the last Conservative government\" for his asylum and 2020 citizenship", "t": "Police & courts", "c": [6, 3, 11], "s": "sourced", "l": ["https://www.itv.com/news/2026-11-13/government-blames-tories-for-giving-british-citizenship-to-hamas-bodyguard", "https://www.thenationalnews.com/news/uk/2026/11/13/hamas-bodyguard-to-be-extradited-from-uk-to-germany-over-massacre-plot/"], "n": "UK conviction is for wounding only; the plot and Hamas links are allegations; extradition pending", "id": "e-2026-13-nov-hamas-bodyguard-named"}, {"y": 2027, "d": "March 2027", "e": "Dr Aladwan's trial, Bristol Crown Court", "t": "Health", "c": [8, 6], "s": "scheduled", "l": [], "n": "Ground News", "id": "e-2027-march-2027-dr-aladwans-trial-bristol"}]</script>
+<script>
+{
+const PARTS=[
+ {id:'p1',n:'Part I',name:'The festering wound',d:'2026. The hostages are home, and it doesn\'t end.',ch:[
+  ['All of them home','January 2026: the last hostage comes home, and I think it\'s over. Then the war with Iran, and Iran\'s proxies in London within weeks.',['The end of something','What actually happened','"I thought it was over"']],
+  ['Taking the temperature','What the numbers say, what they miss, and whether British Jews are starting to leave.',['What the numbers say','What the numbers miss','Leaving']]
+ ]},
+ {id:'p2',n:'Part II',name:'The body politic',d:'Politics and politicians.',ch:[
+  ['Westminster','What the government did and said: proscriptions, security money, protest law. The opposition, and a fair record of individual MPs.',['What the government did','What it said','The opposition','Who let him in?','Individual MPs']],
+  ['The new politics','Gaza as a voting issue: the independents, the new parties, the May 2026 elections, and what sectarian politics does to a minority.',['Gaza as a voting issue','New parties','The May 2026 elections','Sectarian politics']],
+  ['Town halls and police stations','Councils, the police and the charge of two-tier treatment, tested fairly.',['Councils','The police','Two-tier?']],
+  ['In the dock','Palestine Action in the courts, hate-crime prosecutions, libel, and a doctor on trial.',['Palestine Action in the courts','Hate crime prosecutions','Libel and speech','The doctor']]
+ ]},
+ {id:'p3',n:'Part III',name:'On the ward',d:'How Jews and Israelis are treated in ordinary British life.',ch:[
+  ['At work','Colleagues, the institutions as employers, the unions, and being Israeli in a British office.',['Colleagues','The institutions as employers','Unions','Being Israeli at work']],
+  ['At the hospital','"I like you. You voted for a ceasefire." A minister in A&E, a doctor before the courts, and what Jewish patients and staff report.',['The waiting room','The doctors','Badges and lanyards','Jewish patients','Jewish and Israeli staff']],
+  ['At school and on campus','What children hear in the playground, and what students face at university.',['Schools','Universities']],
+  ['Out and about','Shops, taxis, venues and sport, and the small ways people learn to hide.',['Shops, cafés and taxis','Culture','Sport','Hiding']]
+ ]},
+ {id:'p4',n:'Part IV',name:'Fever',d:'The violence, which got worse after the war ended.',ch:[
+  ['Fire','Ambulances, synagogues and an arson wave in north London, foreign states behind some of it, and a man given British citizenship who is accused of a Hamas plot against Jews.',['The Hatzola ambulances','The arson wave','Who was behind it','The bodyguard']],
+  ['Blood','A stabbing on Golders Green Road, a record rise in assaults, and red triangles on a statue of Churchill.',['The stabbing','Assaults','Symbols and threats']],
+  ['Behind the guards','Security as normal life: who pays, and what it does to children who think guards are ordinary.',['Security as normal life','Who pays','What it does to people']]
+ ]},
+ {id:'p5',n:'Part V',name:'Chronic',d:'Living with it.',ch:[
+  ['Is there a cure?','What works, what doesn\'t, and what a chronic condition means for a minority.',['What works','What doesn\'t','Living with it']],
+  ['A letter to my daughters','What I want you to know about living in Britain as Jews now.',[]]
+ ]}
+];
+let k=0;
+document.getElementById('parts').innerHTML=PARTS.map(p=>`<div class="part" id="${p.id}"><p class="n">${p.n}</p><h3>${p.name}</h3><p>${p.d}</p>${p.ch.map(c=>{k++;return `<div class="ch"><div class="num">${k}</div><div><h4>${c[0]}<span class="st">Outlined</span></h4><p>${c[1]}</p><ul>${c[2].map(s=>`<li>${s}</li>`).join('')}</ul></div></div>`}).join('')}</div>`).join('');
+
+const CH=JSON.parse(document.getElementById('chron-data').textContent);
+const TITLES={1:'All of them home',2:'Taking the temperature',3:'Westminster',4:'The new politics',5:'Town halls and police stations',6:'In the dock',7:'At work',8:'At the hospital',9:'At school and on campus',10:'Out and about',11:'Fire',12:'Blood',13:'Behind the guards',14:'Is there a cure?',15:'A letter to my daughters'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'source'}};
+const years=[...new Set(CH.map(r=>r.y))];
+let fy='',ft='';
+const yb=document.getElementById('yrs');
+yb.innerHTML=['All years',...years].map((y,i)=>`<button type="button" data-y="${i?y:''}" aria-pressed="${i?'false':'true'}">${i&&y<2026?y+' (background)':y}</button>`).join('');
+const ts=document.getElementById('ctype');
+[...new Set(CH.map(r=>r.t))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;ts.appendChild(o)});
+function renderChron(){
+  const rows=CH.filter(r=>(!fy||String(r.y)===fy)&&(!ft||r.t===ft));
+  document.getElementById('ccount').textContent=rows.length+(rows.length===1?' entry':' entries');
+  let html='',last=null;
+  rows.forEach(r=>{
+    if(r.y!==last){html+=`<h3 class="yh">${r.y}${r.y<2026?' <span class="sans" style="font-size:14px;color:var(--muted)">background</span>':''}</h3>`;last=r.y}
+    const chs=r.c.map(c=>`<a href="#contents">Ch ${c}: ${esc(TITLES[c]||'')}</a>`).join('');
+    const src=r.l.length?r.l.map(u=>`<a href="${esc(u)}" rel="noopener">${esc(host(u))}</a>`).join(''):(r.n?`<span>Source: ${esc(r.n)}</span>`:'<span>Source to be added</span>');
+    const st=r.s==='unconfirmed'?'<span class="tag u">Unconfirmed</span>':r.s==='scheduled'?'<span class="tag">Scheduled</span>':'';
+    html+=`<div class="ev" id="${esc(r.id)}"><div class="dt">${esc(r.d)}</div><p class="tx">${esc(r.e)}</p><div class="mt"><span class="tag">${esc(r.t)}</span>${st}${chs}${src}</div></div>`;
+  });
+  document.getElementById('chron').innerHTML=html||'<p>No entries match.</p>';
+}
+yb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fy=b.dataset.y;[...yb.children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderChron()});
+ts.addEventListener('change',()=>{ft=ts.value;renderChron()});
+renderChron();
+const views=['home','contents','preface','chronicle'];
+const navLinks=[...document.querySelectorAll('nav a')];
+function show(name,part){
+  if(!views.includes(name))name='home';
+  views.forEach(v=>document.getElementById('v-'+v).hidden=v!==name);
+  navLinks.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+name?'true':'false'));
+  if(part){const el=document.getElementById(part);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});return}}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-part]');if(!a)return;e.preventDefault();if(location.hash!=='#contents')history.pushState(null,'','#contents');show('contents',a.dataset.part)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+const root=document.documentElement,btn=document.getElementById('theme');
+function isDark(){const t=root.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){btn.textContent=isDark()?'Light mode':'Dark mode'}
+try{const s=localStorage.getItem('pal-theme');if(s)root.dataset.theme=s}catch(e){}
+label();
+btn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('pal-theme',root.dataset.theme)}catch(e){}label()});
+}
+</script>
+</body></html>
