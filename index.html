@@ -1,798 +1,472 @@
-<!-- Palestinitis — Sidebar Reading Layout (single-file) -->
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Palestinitis</title>
-<!-- Social sharing metadata -->
-<meta property="og:title" content="Palestinitis — arguing with idiots.">
-<meta property="og:description" content="Trying to make sense of the pro=palestinians' arguments.">
-<meta property="og:type" content="book">
-<meta property="og:image" content="https://palestinitis-book.github.io/Palestinitis/preview.jpg">
-<meta property="og:url" content="https://palestinitis-book.github.io/Palestinitis/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Palestinitis">
-<meta name="twitter:description" content="Trying to make sense of the pro=palestinians' arguments.">
-<meta name="twitter:image" content="https://palestinitis-book.github.io/Palestinitis/preview.jpg">
-<meta name="author" content="Herbert Pagani">
-<meta name="theme-color" content="#fbfbfb">
-<meta name="description" content="Palestinitis — arguing with idiots.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
-  <style>
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
-:root {
-  --bg: #fbfbfb;
-  --panel: #ffffff;
-  --muted: #66615f;
-  --text: #111;
-  --accent: #000;
-  --max-width: 760px;
-  --transition-speed: 0.3s;
+<title>Palestinitis</title>
+<meta name="description" content="Palestinitis: a father's account of being a British Jew in Britain since October 7th. Work in progress.">
+<meta property="og:title" content="Palestinitis">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://palestinitis-book.github.io/palestinitis/">
+<meta property="og:description" content="A father's account of being a British Jew in Britain since October 7th. Work in progress.">
+<meta name="author" content="Herbert Pagani">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a serious book in progress, shown to an editor
+   IDEA a book's front matter: title page, contents, a first chapter to read
+   PICTURE the title page itself, large type on a plain field, with the four-part arc drawn as a ruled contents line
+   COLOUR white paper and black ink, one deep red for the parts and marks
+   TYPE Merriweather (his existing face) for reading, Inter for small labels
+   LAYOUT sidebar contents on a laptop; on a phone the contents become a top strip */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--panel:light-dark(#f6f5f3,#1d1d1d);--ink:light-dark(#141414,#efece8);--muted:light-dark(#5f5a56,#a9a39d);--rule:light-dark(#e4e0db,#333);--red:light-dark(#a3121a,#e0565c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Merriweather,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sans{font-family:Inter,system-ui,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--rule)}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.theme{font:500 14px Inter,system-ui,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.theme:hover{border-color:var(--ink)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;align-self:start;padding-block:36px;max-height:100vh;overflow-y:auto}
+nav h2{font:600 13px Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
+nav ul{list-style:none;margin:0 0 22px;padding:0}
+nav li{margin:2px 0}
+nav a{display:block;text-decoration:none;font:500 15px/1.4 Inter,system-ui,sans-serif;padding:7px 10px;border-radius:6px;color:var(--ink)}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--red);font-weight:600}
+main{padding-block:44px 80px;max-width:720px}
+.view[hidden]{display:none}
+.wip{font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--muted);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 36px}
+.wip b{color:var(--ink)}
+h1{font-size:clamp(46px,8vw,84px);line-height:1.02;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+.sub{font-size:clamp(19px,2.4vw,23px);line-height:1.5;margin:0 0 10px;font-weight:300}
+.by{font:500 15px Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 40px}
+h2.t{font-size:clamp(30px,4.5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
+h3{font-size:22px;line-height:1.3;margin:42px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid var(--red);font-style:italic}
+.arc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin:8px 0 40px}
+.arc a{text-decoration:none;padding:14px 14px 4px 0;border-right:1px solid var(--rule);margin-right:14px}
+.arc a:last-child{border-right:0;margin-right:0}
+.arc .n{display:block;font:600 13px Inter,system-ui,sans-serif;color:var(--red)}
+.arc .nm{display:block;font-size:19px;font-weight:700;line-height:1.25;margin:4px 0}
+.arc .d{display:block;font:400 14px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.btn{font:600 15px Inter,system-ui,sans-serif;text-decoration:none;padding:12px 18px;border-radius:8px;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.part{margin:48px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.part .n{font:600 13px Inter,system-ui,sans-serif;color:var(--red);margin:0}
+.part h3{margin:4px 0 6px;font-size:26px}
+.part>p{color:var(--muted);font-size:16px}
+.ch{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.ch .num{font:700 22px Merriweather,serif;color:var(--muted);line-height:1.3}
+.ch h4{margin:0;font-size:20px;line-height:1.35}
+.ch p{margin:6px 0 10px;font-size:16px;line-height:1.6}
+.st{display:inline-block;font:600 12px Inter,system-ui,sans-serif;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:3px;white-space:nowrap;border:1px solid var(--rule);color:var(--muted)}
+.st.d{border-color:var(--red);color:var(--red)}
+.ch ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ch li{font:400 13.5px Inter,system-ui,sans-serif;background:var(--panel);border-radius:6px;padding:4px 9px}
+.front{padding:22px 0;border-bottom:1px solid var(--rule)}
+.side{font:400 15px/1.6 Inter,system-ui,sans-serif;background:var(--panel);border-radius:8px;padding:16px 18px;margin:26px 0}
+.side p{margin:0}
+.card{background:var(--panel);border-radius:10px;padding:26px}
+.mail{font:600 18px Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.kicker{font:600 13px Inter,system-ui,sans-serif;color:var(--red);margin:0 0 6px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font:500 15px Inter,system-ui,sans-serif}
+.read{font:600 14px Inter,system-ui,sans-serif;color:var(--red)}
+.next{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);font:500 15px Inter,system-ui,sans-serif}
+footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-block:22px 34px;font:400 14px Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:880px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:0}
+nav{position:static;max-height:none;padding-block:14px 0;border-bottom:1px solid var(--rule)}
+nav h2{display:none}
+nav ul{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}
+nav li{flex:0 0 auto}
+nav a{white-space:nowrap;border:1px solid var(--rule)}
+
+main{padding-block:30px 60px}
 }
-
-/* soft dark mode theme variables */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1f1f1f;
-    --panel: #2a2a2a;
-    --muted: #aaa;
-    --text: #f6f6f6;
-    --accent: #fff;
-  }
+@media(max-width:600px){
+body{font-size:16.5px}
+.arc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}
+.arc a:nth-child(2){border-right:0;margin-right:0}
+.ch{grid-template-columns:32px minmax(0,1fr)}
+.ch .num{font-size:18px}
 }
+</style>
 
-/* when toggled manually */
-body.dark {
-  --bg: #1f1f1f;
-  --panel: #2a2a2a;
-  --muted: #aaa;
-  --text: #f6f6f6;
-  --accent: #fff;
-}
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
-      background:var(--bg);
-      color:var(--text);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      line-height:1.6;
-      display:flex;
-      flex-direction:column;
-      min-height:100vh;
-    }
-
-    /* Top title (full-width) */
-    .site-title{
-      text-align:center;
-      padding:36px 20px 8px;
-      font-size:48px;
-      letter-spacing:0.5px;
-      font-weight:700;
-      margin:0 auto;
-      max-width:1200px;
-    }
-
-    /* Page layout */
-    .wrap{
-      flex:1 0 auto;
-      display:flex;
-      gap:32px;
-      max-width:1200px;
-      margin:0 auto 48px;
-      width:100%;
-      padding:0 20px;
-    }
-
-    nav.chapter-list{
-      width:260px;
-      min-width:200px;
-      padding:28px 8px 28px 20px;
-      background:var(--panel);
-      border-right:1px solid #eee;
-      height:calc(100% - 36px);
-      align-self:flex-start;
-      position:sticky;
-      top:28px;
-    }
-    nav.chapter-list h3{
-      margin:0 0 12px 0;
-      font-size:13px;
-      text-transform:uppercase;
-      letter-spacing:2px;
-      color:var(--muted);
-    }
-    nav.chapter-list ul{
-      list-style:none;
-      padding:0;margin:0;
-    }
-    nav.chapter-list li{margin:10px 0}
-    nav.chapter-list a{
-      color:var(--text);
-      text-decoration:none;
-      font-size:18px;
-    }
-    nav.chapter-list a.active{font-weight:700}
-    nav.chapter-list a:hover{text-decoration:underline}
-
-    main.reader{
-      flex:1;
-      padding:28px 0 28px 40px;
-      max-width:var(--max-width);
-      min-width:300px;
-    }
-
-    .chapter-title{
-      font-size:36px;
-      margin:8px 0 18px 0;
-    }
-    .lede{
-      font-size:20px;
-      max-width:820px;
-      margin-bottom:20px;
-      color:var(--muted);
-    }
-    .chapter-content p{font-size:18px; margin:0 0 18px 0;}
-
-    /* contact page */
-    .contact-card{
-      background:var(--panel);
-      padding:30px;
-      border:1px solid #eee;
-      max-width:520px;
-      border-radius:6px;
-    }
-    .mail-link{display:inline-block;margin-top:8px;font-size:16px}
-
-   /* small screens (sidebar slides instead of moving on top) */
-@media (max-width:880px){
-  .wrap{padding:0 0 0 0;}
-
-  /* sidebar always left but slides off-canvas */
-  nav.chapter-list{
-    position:fixed;
-    top:0;
-    left:0;
-    height:100%;
-    width:240px;
-    max-width:80%;
-    transform:translateX(-100%);
-    transition:transform 0.3s ease-out;
-    z-index:1000;
-    border-right:1px solid #eee;
-  }
-
-  nav.chapter-list.open{transform:translateX(0);} /* visible */
-
-  .menu-toggle{
-    display:block;
-    position:fixed;
-    top:14px;
-    left:14px;
-    font-size:28px;
-    background:none;
-    border:none;
-    color:var(--text);
-    cursor:pointer;
-    z-index:1100;
-  }
-
-.dark-toggle {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  font-size: 22px;
-  background: none;
-  border: none;
-  color: var(--text);
-  cursor: pointer;
-  z-index: 1100;
-  transition: opacity var(--transition-speed);
-}
-.dark-toggle:hover { opacity: 0.7; }
-
-
-  .overlay{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.4);
-    z-index:900;
-  }
-  .overlay.show{display:block;}
-
-  main.reader{padding:28px 20px;}
-}
-
-    footer{padding:14px 20px;text-align:center;color:var(--muted);font-size:14px}
-
-    /* small visual niceties */
-    hr.sep{border:none;border-top:1px solid #f0f0f0;margin:8px 0}
-
-/* smooth transitions for theme and chapter changes */
-body, nav.chapter-list, main.reader, footer {
-  transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
-}
-.chapter-content, .chapter-title {
-  scroll-behavior: smooth;
-}
-
-
-/* fade-in animation for new chapters */
-.chapter {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-}
-
-.chapter.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-
-  </style>
 </head>
 <body>
-  <header>
-    <h1 class="site-title">Palestinitis</h1>
-	<button class="menu-toggle" aria-label="Menu">☰</button>
-	<div class="overlay"></div>
-<button class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
-  </header>
-
-  <div class="wrap">
-    <nav class="chapter-list" aria-label="Chapters">
-      <h3>Chapters</h3>
-      <ul>
-        <li><a href="#chapter-1" data-ch="1" class="active">1. Preface</a></li>
-        <li><a href="#chapter-2" data-ch="2">2. Introduction</a></li>
-        <li><a href="#chapter-3" data-ch="3">3. Is this a witch hunt?</a></li>
-        <li><a href="#chapter-4" data-ch="4">4. True warriors</a></li>
-        <li><a href="#chapter-5" data-ch="5">5. What happened to the wiki?</a></li>
-        <li><a href="#chapter-6" data-ch="6">6. The silence of my own countrymen</a></li>
-        <li><a href="#chapter-7" data-ch="7">7. Is there truth?</a></li>
-        <li><a href="#chapter-8" data-ch="8">8. The worst of the worst</a></li>
-        <li><a href="#chapter-9" data-ch="9">9. Hatred and violence</a></li>
-        <li><a href="#chapter-10" data-ch="10">10. Anti-Zionism</a></li>
-        <li><a href="#chapter-11" data-ch="11">11. Damage and fallout</a></li>
-        <hr class="sep">
-        <li style="margin-top:12px"><a href="#contact" id="contactLink">Contact</a></li>
-      </ul>
-    </nav>
-
-    <main class="reader" id="app">
-      <!-- Chapters (only one visible at a time) -->
-
-      <article class="chapter" id="chapter-1" data-index="1">
-        <h2 class="chapter-title">Preface</h2>
-        <p class="lede">A short opening to set the tone of Palestinitis — quiet, observant, and direct.</p>
-        <div class="chapter-content">
-          <p>I'm not a writer. I've never written a book before. Now I wish I had because I desperately want to write this book, and I don't have the skill to do so. It's worse for you, the reader, who is now trying to suffer through this. Like listening to a toddler who is learning to play the violin.</p>
-          <p>But this isn't for you, dear reader. I am writing this for my children, and only for them. On day, dear daughters, you might ask me - what happened? And I won't be ready to answer you. My mind will explode with all the madness that occurred over these last long two years. And my tongue will fail me while my mouth angrily vomits out the first heinous thing I can remember from this time. I will have failed you.
-
-<p>So I'm going to write it down. Just for you. And when you come to learn about this period in history. Which is your history as Jews, as Israelis (and you are neither but it is your history all the same) - you will at least have one voice speaking about it that you can trust. I cannot lie to you. It would not help you. I wrote something in my notes about tigers in a forest…</p>
-
-<p>The voice a father to his daughters can only say things that he believes. I have no desire to mislead my children, for it could only harm them. I want them to know the truth. No “my truth” but an objective truth. To know the world as it exists. A truth that will be of use to them. There is no point believing there are tigers in the forest if there are none, and neither is there use in believe there are none when there are.</p>
-
-<p>Having said this, I'm going to be wrong about a whole load of stuff here in this book. I haven't even written a single page but I know I will make mistakes, trust the wrong source, interpret sources poorly, and a plethora of other pitfalls will trap me that would not trap a skilled or experience writer or journalist. Again, I am neither. But I'll do my best. Approach with an open mind, with scepticism, with a questioning attitude.</p> And read plenty of other sources. And approach them critically too. You can at least trust that I am trying to lead you to the truth. It's a warzone out there.</p>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapter-2" data-index="2" hidden>
-        <h2 class="chapter-title">Introduction</h2>
-        <p class="lede">An introduction that frames questions the book will examine.</p>
-        <div class="chapter-content">
-          <p>Placeholder text for the introduction.</p>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapter-3" data-index="3" hidden>
-        <h2 class="chapter-title">Is this a witch hunt?</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 3.</p></div>
-      </article>
-
-      <article class="chapter" id="chapter-4" data-index="4" hidden>
-        <h2 class="chapter-title">True warriors</h2>
-
-<p class="lede">Our Champions</p>
-
-        <div class="chapter-content"><p>
-These are the people you can trust. These are the people who stand for truth. Not just the people I agree with. Sometimes they say things I don’t agree with. They face uncomfortable truths. They wrestle with the facts as they are. They don’t deceive. They don’t lie. They stand for truth. And their allies are all akin - seekers of truth. You won’t find them worming their way out. They face up. They have courage. They aren’t weasels, try to dodge the question. And they hate weasels. It grates on them. The search for truth made so much harder by the liars who muddy the waters.
-<br>
-<br>Haviv Rettig Gur
-<br>Douglas Murray
-<br>Natasha Hausdorf
-<br>Jonathan Saccerdoti
-<br>Lee Kearn
-<br>Andrew Fox
-<br>Konstantin Kissin. Slow to come around. Took his time to consider the arguments.
-<br>Winston Marshall
-<br>Destiny and Lonerbox
-<br>The Iranian Man who keeps getting arrested
-<br>UK friends of Israel.
-<br>Elon Levy
-<br>Jonathan Conricus
-<br>Einat Wilf
-<br>Eve Barlow
-<br>John Spencer 
-<br>The green prince 
-<br>Karoline presler
-<br>Shaun Albrecht
-<br>Sahar TV
-<br>Jake Wallis Simons
-<br>Gad Saad
-<br>Brendan O’Neil 
-<br>Golda Meir
-<br>Abba Iban 
-<br>The comedians
-<br>Mia Talias
-<br>Shahak Shapira 
-
-
-</p></div>
-
-
-<p class="lede">Podcasts</p>
-
-
-<p class="lede">Youtube</p>
-
-
-<p class="lede">_____Destiny, Lonerbox and Hasan</p>
-<div class="chapter-content"><p>
-
-What happened with Ethan?
-<br>
-<br>This is an absolutely crazy story that’s gonna take too long to write and there’s so many hours of video about this that I’m gonna find it really hard to summarise and I’m sure I’m gonna get a lot of it wrong and hopefully I’ll find some collaborator to rewrite this section of my thesis to correct all my mistake
-<br>
-<br>At the start of the war, maybe I should start with an introduction to Ethan. Ethan Klein runs the H3 podcast and YouTube show and he makes YouTube videos he married an Israeli woman named healer she had served previously in the IDF as all Israel‘s are obliged to do. I don’t think she has seen combat. I don’t think she stayed beyond her mandatory service at some point, she met Ethan. I presume they fell in love. They are married. They have children they have dogs he does his show. She is also on his show. They have a nice life.
-<br>
-<br>Ethan with co-host of the show with a man called Hassan Hassan is primarily on a different streaming service called twitch
-<br>
-<br>When the war started they were cohosting a show they often do them live. I think they almost entirely do them live and there was a disagreement. I’m going to have to find the video. I think Ethan was expressing sympathy for both sides. Hassan couldn’t seem to find any sympathy for Ethan for the Israels or for the Jews.
-<br>
-<br>And that was the end of the cohosting, but not the end of the story. It was really the beginning of the story and they went after each other online and through videos for two years.
-<br>
-<br>Hassan himself as a terrorist supporter he had a who’s the rebel on his show He has been quite careful not to outright say that he supports Hamas but it’s quite clear that he does. He has been caught saying that he is quite fond of his Bella. There is plenty of evidence out there.
-<br>
-<br>Ethan did quite well to summit up in a video one time some truth nuke bomb
-<br>
-<br>Hassan has more recently been accused of abusing his dog with a shock collar
-<br>
-<br>Ethan set a trap with his Content nuke video by copywriting the video before it’s released. Then a number of Hassan orbiters which means other people who stream live on twitch and speak fondly of Hassan so often it seems like they are in love with him. They coordinated on Twitter and asked their followers not to watch Ethan‘s video on his channel because of the money he would get from YouTube for those views and to instead watch it on their channel where they planned to stream it Live so that people could watch it. They said as much and I need to be careful not to slander them here. I don’t think it was them who coordinated on Twitter. It was other people who are also I think now caught up in the lawsuit but some of them did say that their intent was to deny Ethan the views for his video I think one of them said almost nothing the entire video and just smoked a lot
-<br>
-<br>It sounds like a lot of nonsense, but it’s not. It’s part of the story. I think they hate Ethan because he’s a Jew and I think they hate healer because she’s a Jew Anne Israel.
-<br>
-<br>Someone called child protective services against Ethan. I believe the allegation was that there had been dog poo on the floor and the children were crawling in dog poo and they weren’t safe in his house. Representatives of the United States arrived at his house and questioned him about the welfare of his children. It was quite upsetting for him. He talks about it on his show.
-<br>
-<br>Someone sent skulls to his house in a box. Make of this what you will was it a threat? Was it? Just supposed to throw him who knows what these people are thinking? It wasn’t a gift
-
-<br>
-
-
-
-<br>Loaner box is a great character. He seems to be genuinely interested in the truth. He produced a number of video essays on the Middle East before the war he is of Lebanese heritage. He lives in Edinburgh. He understands the culture
-<br>
-<br>He engages in debate he defend his positions. He has nuanced positions. His videos are worth watching. He looks for evidence. You can see him looking for evidence weighing the evidence he does it on a live stream.
-
-
-
-<br>The destiny story is fascinating fascinating in its own right destiny I believe is one of a kind he’s very engaged in American politics and I think with quite upset to have to engage with the Israel Gaza war story for as long as it’s gone on the amount of nonsense that he had to contend with and to wade through to stay glued to the truth was insane
-<br>
-<br>And quite obviously very frustrating for him he was very angry with all of the nonsense he was being presented with time again he looked for the evidence he found the evidence
-<br>
-<br>He even got into a debate with Norman Finkelstein who has written books on the Holocaust and hates Israel more than anyone I know and it himself Jewish and the child of Holocaust survivors
-<br>
-<br>It was destiny and an Israeli historian whose name [it was Benny Morris] escapes me against Norman Finkelstein and another pro Palestinian Arab man
-<br>
-<br>Destiny visited Israel with loaner box. They had some incredible conversations which they recorded. I think they spoke to Marwan Barty who is a leading Palestinian figure.
-<br>
-<br>They spoke to plenty of people. They are not both huge blind supportive of Israel. They have plenty of very valid criticism to level at Israel they know and understand the war very well. I still probably disagree with them about some of their conclusions. I’ve witnessed loaner boxes naivety on his shows I have donated to each of them. I respect them.
-
-
-</p></div>
-
-
-<p class="lede">Substack</p>
-
-
-<p class="lede">Twitter/X</p>
-
-
-<p class="lede">Instagram</p>
-
-<p class="lede">_____The Babka King</p>
-<div class="chapter-content"><p>
-
-The Bob King is a great story. Here is a man an African-American he’s got his own story and his own history how he came to do what he does on Instagram and YouTube shorts and wherever he is to be found he likes food a big guy a big mouth, a big face a happy man he likes to eat food he likes to try new food and you know who does good food the Jews
-<br>
-<br>And for some reason the pro Palestinians did not like that he wanted to try Jewish food now he could’ve stopped but he’s got some courage. He doesn’t like being told what to eat. He’s not scared so he ate even more and then he went to Israel and I’m sure they ate their own hats.
-<br>
-<br>He had tried so many different kinds of foods. It wasn’t that surprising that he tried Jewish food. I believe he would take requests from his audience. What should I try next? What food should I try next? Not just what culture should I go and try their food, which specific food should I eat? Tell me I will go and eat it And with a lot of people thinking as I did about the war in Israel day and day out they said to him, go and try our food Jewish food.
-<br>
-<br>Pro Palestinians love to claim that Jews have stolen their culture and that is Israeli food is in fact Palestinian food you served by the evil Jews
-<br>
-<br>That is not true Hummus falafel shawarma. 
-<br>I can’t actually think of lots of more Middle Eastern foods my mother used to make Cuban baklava Gandhi Opelo
-<br>
-<br>Some of these are Persian foods. Some of these are Afghani foods. These are countries in the Middle East where my family lived for over 2000 years we brought our culture we absorbed their culture. We became part of that society still separates Jews but mixed.
-<br>
-<br>Is it their food? Is it our food? It’s just good food we like to eat good food does it matter who’s food? It is
-<br>
-<br>There is also Ashkenazi food I don’t like Ashkenazi food I don’t like cholent. I don’t like the filter fish I don’t like that brick of whatever it is that they serve on a Saturday but it is Jewish food. I like rogalach I like Babka and I like the Babka King
-<br>
-<br>I think from the moment he agreed to try Jewish food he was set upon on social media. He was surprised by the outrage and the hatred we were not. I imagine that some of the people asking him to try Jewish food new exactly how their opponents would react and wanted him to see their hatred. They wanted to expose those haters to this man and his audience.
-<br>
-<br>I’m glad he had the courage to eat the good food. I’m glad he liked it. His decision to visit Israel surprised me. I think he’s been twice now. They love him there because he’s honest they would’ve loved him if he didn’t like the food and if he had said he didn’t like the food Their food is good though they treated him well in the hotels they treated him well in the streets tour guide showed him their country he was our honoured guest
-<br>_
-
-</p></div>
-
-
-
-
-<p class="lede">Reddit</p>
-<div class="chapter-content"><p>
-Ideological capture
-<br>_
-</p></div>
-
-
-<p class="lede">Floyd Mayweather
-</p>
-<div class="chapter-content"><p>
-The famous boxer who supported Israel. He likes diamonds. What's his name.
-Donates thousands if not millions to soldiers.
-Was hounded by pro-palestine supporters when he visited a store in London.
-Courage
-<br>_
-
-</p></div>
-
-
-<p class="lede">Traditional Media
-</p>
-<div class="chapter-content"><p>
-</p></div>
-
-<p class="lede">Douglas Murray
-</p>
-<div class="chapter-content"><p>
-The Dave Smith vs Douglas Murray debate on Joe Rogan.
-<br>Douglas Murray visits a synagogue at the start of the war
-<br>_
-</p></div>
-
-<p class="lede">Tiktok and Facebook</p>
-<div class="chapter-content"><p>
-Don't use either so have no idea
-<br>_
-</p></div>
-
-<p class="lede">template</p>
-<div class="chapter-content"><p>
-template
-<br>_
-</p></div>
-
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-5" data-index="5" hidden>
-        <h2 class="chapter-title">What happened to the wiki?</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 5.</p></div>
-
-<p class="lede">The story and the fight</p>
-<div class="chapter-content"><p>
-template
-<br>_
-</p></div>
-
-
-<p class="lede">The analysis
-</p>
-<div class="chapter-content"><p>
-The Wikipedia story is incredible and unbelievable but the evidence is there
-<br>
-<br>Wikipedia is formed bye contributions from various authors they're not with experts they tend to provide sources but no ones really weighing the sources you can write pretty much anything different editors control different parts of the platform different stories are presented on different language versions of Wikipedia
-<br>
-<br>At some point early on in the war it became clear the pro Palestinian side with trying to rewrite history in real time they could launder evidence and use that laundered evidence as sources in the Wikipedia articles they could use the Wikipedia articles themselves as sources and create a cycle float circle failed evidence to support their lives
-<br>
-<br>Have this was challenged and analysed the to some extent the damage had already been done do you not have to go through the whole of Wikipedia to find all the lies can you simply not trust Wikipedia anymore you can find some of the editors but you won't find all of them it was proven that the effort was organised and coordinated a literal conspiracy to defraud the public
-<br>
-<br>Again finding out is too late we don't want to fix all the damage as they do it that's not an answer we need to be outraged the damage is being done to truth we need to defend the truth we need to direct our anger other people who want to lie to us
-<br>
-<br>In the past by which I mean long ago it may have been enough in a small SoC are very small society to shame the person who lied so that they wouldn't do it anymore you could expose them they would admit it everyone would know it perhaps no one would trust him anymore perhaps it would they would be forced to change their ways and they would be returned into that into the fold society
-<br>
-<br>But that's not gonna work now they're not ashamed they won't feel ashamed for what they've done they're proud of what they're doing and they believe in it they believe it's right to lie they don't all know what they're doing but a lot of them certainly do that's the problem that British society must contend with that they are lying and they know they're lying have they not going to stop no amount of shame will stop them hellos and of course are too slow to catch them the damage of two widespread to repair it's not enough for us to not be liars we must stop the liars too
-<br>
-<br>_
-</p></div>
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-6" data-index="6" hidden>
-        <h2 class="chapter-title">The silence of my countrymen</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 6.</p></div>
-
-
-
-
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-7" data-index="7" hidden>
-        <h2 class="chapter-title">Is there truth?</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 7.</p></div>
-
-
-
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-8" data-index="8" hidden>
-        <h2 class="chapter-title">The worst of the worst</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 8.</p></div>
-
-
-
-
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-9" data-index="9" hidden>
-        <h2 class="chapter-title">Hatred and violence</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 9.</p></div>
-      
-
-
-
-
-
-
-
-
-
-</article>
-
-      <article class="chapter" id="chapter-10" data-index="10" hidden>
-        <h2 class="chapter-title">Anti-Zionism</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 10.</p></div>
-
-
-
-
-
-
-
-
-
-
-      </article>
-
-      <article class="chapter" id="chapter-11" data-index="11" hidden>
-        <h2 class="chapter-title">Damage and fallout</h2>
-        <div class="chapter-content"><p>Placeholder for chapter 11.</p></div>
-
-
-
-
-
-
-
-
-
-
-
-      </article>
-
-      <!-- Contact view -->
-      <section id="contact" hidden>
-        <h2 class="chapter-title">Contact</h2>
-        <div class="contact-card">
-          <p>If you'd like to contact the author, please write to:</p>
-          <a class="mail-link" href="mailto:Palestinitisbook@gmail.com">Palestinitisbook@gmail.com</a>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <footer>© <span id="year"></span> Palestinitis — minimalist reading layout</footer>
-
-  <script>
-    // small client-side routing between chapters and contact
-    const links = document.querySelectorAll('nav.chapter-list a');
-    const chapters = document.querySelectorAll('main.reader .chapter');
-    const contactSection = document.getElementById('contact');
-    const yearEl = document.getElementById('year');
-    yearEl.textContent = new Date().getFullYear();
-
-    function showById(id){
-      // hide all chapters and contact
-      chapters.forEach(c=>c.hidden=true);
-      contactSection.hidden = true;
-
-      // remove active
-      links.forEach(a=>a.classList.remove('active'));
-
-      if(id === 'contact'){
-        contactSection.hidden = false;
-        document.querySelector('nav.chapter-list a[href="#contact"]').classList.add('active');
-        // scroll contact into view
-        contactSection.scrollIntoView({block:'start'});
-        return;
-      }
-
-      const el = document.getElementById(id);
-      if(el){
-        el.hidden = false;
-        // mark nav link
-        const link = document.querySelector(`nav.chapter-list a[href="#${id}"]`);
-        if(link) link.classList.add('active');
-        // scroll to top of reader
-        document.querySelector('main.reader').scrollTop = 0;
-      }
-    }
-
-    // attach handlers
-    links.forEach(a=>{
-      a.addEventListener('click', e=>{
-        e.preventDefault();
-        const href = a.getAttribute('href').replace('#','');
-        showById(href==='contact' ? 'contact' : `chapter-${a.dataset.ch}`);
-        // update address bar without reloading
-        history.pushState({id:href},'',`#${href}`);
-      })
-    });
-
-    // on load, check hash
-    window.addEventListener('load', ()=>{
-      const h = location.hash.replace('#','');
-      if(!h){ showById('chapter-1'); return; }
-      if(h === 'contact') { showById('contact'); return; }
-      // if user provides number or chapter-id
-      if(/^chapter-\d+$/.test(h)) showById(h);
-      else if(/^\d+$/.test(h)) showById('chapter-'+h);
-      else showById('chapter-1');
-    })
-
-    // handle back/forward
-    window.addEventListener('popstate', ()=>{
-      const h = location.hash.replace('#','');
-      if(h==='contact') showById('contact');
-      else if(/^chapter-\d+$/.test(h)) showById(h);
-      else showById('chapter-1');
-    });
-
-// --- Sidebar toggle for mobile ---
-const toggleBtn = document.querySelector('.menu-toggle');
-const sidebar = document.querySelector('nav.chapter-list');
-const overlay = document.querySelector('.overlay');
-
-toggleBtn.addEventListener('click', ()=>{
-  sidebar.classList.toggle('open');
-  overlay.classList.toggle('show');
-});
-
-overlay.addEventListener('click', ()=>{
-  sidebar.classList.remove('open');
-  overlay.classList.remove('show');
-});
-
-// Close sidebar when a link is clicked (mobile UX)
-links.forEach(link => {
-  link.addEventListener('click', () => {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('show');
-  });
-});
-
-// --- Dark Mode Toggle ---
-const darkBtn = document.querySelector('.dark-toggle');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-if (localStorage.getItem('darkMode') === 'true' || (prefersDark && !localStorage.getItem('darkMode'))) {
-  document.body.classList.add('dark');
+<header class="top">
+  <a class="brand" href="#home">Palestinitis</a>
+  <button class="theme" id="theme" type="button">Dark mode</button>
+</header>
+
+<div class="wrap">
+  <nav aria-label="Book">
+    <h2>The book</h2>
+    <ul>
+      <li><a href="#home">About the book</a></li>
+      <li><a href="#contents">Contents</a></li>
+      <li><a href="#preface">Read the Preface</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <h2>Read the drafts</h2>
+    <ul class="ch-nav">
+      <li><a href="#ch-1">1. Who I am</a></li>
+      <li><a href="#ch-2">2. October 7th</a></li>
+      <li><a href="#ch-3">3. October 6th</a></li>
+      <li><a href="#ch-4">4. The hostages</a></li>
+      <li><a href="#ch-8">8. Hatred and violence</a></li>
+      <li><a href="#ch-9">9. The silence of my countrymen</a></li>
+      <li><a href="#ch-12">12. Anti-Zionism</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="view" id="v-home">
+      <p class="wip"><b>Work in progress.</b> This is an early look at the book: what it is, how it's structured, the Preface and seven draft chapters. The rest are being written, and sources are being checked and added. Please don't quote without asking.</p>
+      <h1>Palestinitis</h1>
+      <p class="sub">A father's account of being a British Jew in Britain since October 7th, written for his daughters.</p>
+      <p class="by">Herbert Pagani</p>
+
+      <div class="arc" aria-label="The four parts">
+        <a href="#contents" data-part="p1"><span class="n">Part I</span><span class="nm">The wound</span><span class="d">October 2023 and the hostages</span></a>
+        <a href="#contents" data-part="p2"><span class="n">Part II</span><span class="nm">The symptoms</span><span class="d">How Britain responded, 2023–2025</span></a>
+        <a href="#contents" data-part="p3"><span class="n">Part III</span><span class="nm">The diagnosis</span><span class="d">Truth, argument and anti-Zionism</span></a>
+        <a href="#contents" data-part="p4"><span class="n">Part IV</span><span class="nm">The prognosis</span><span class="d">What it cost, and what comes next</span></a>
+      </div>
+
+      <h3>What this book is</h3>
+      <p>When my daughters are older, I know they'll ask me: "Dad, what on earth happened?" Since the last living hostages were released, I've felt an unrelenting need to write it all down: every event and incident, every argument and counter-argument, every hero and villain, every lie.</p>
+      <p>This isn't a book about the war. It touches the war, because the war is central to the story, but it's about the diaspora: what it has been like to be Jewish in Britain since October 7th, 2023. The atmosphere, the conversations, the confusion, the anger, the silences, and the moments of courage and kindness.</p>
+
+      <h3>Why "Palestinitis"</h3>
+      <p>Palestinitis is the name I give to a condition, not a people. It's what happens when a cause becomes so consuming that its sufferers stop seeing evidence, stop feeling sympathy for Jews, and stop noticing their own contradictions. The book traces its symptoms in British life, tries to diagnose it, and asks what recovery would look like.</p>
+
+      <h3>Two stories</h3>
+      <p>There is the literal story: October 7th, the hostages, the marches, the incidents on British streets, campuses and screens. And there is another, more important story, about how we lost our bond to reality: how people were pushed away from the truth, and why exposing lies stopped working.</p>
+      <p>The book is told through my own experience (work, friends, neighbours, family), widened out to the events and arguments around it. Every claim will be sourced, and a dated chronicle of the period will sit alongside the chapters, so that nothing is lost.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="#contents">See the contents</a>
+        <a class="btn" href="#preface">Read the Preface</a>
+      </div>
+    </section>
+
+    <section class="view" id="v-contents" hidden>
+      <p class="wip"><b>Outline.</b> Chapter summaries and planned sections. Status shows what is drafted today.</p>
+      <h2 class="t">Contents</h2>
+      <p>Four parts, fifteen chapters. The parts move forward in time: from October 2023, through the two years that followed, to reflection once the hostages came home. Each chapter opens with a scene from my own life, then widens out.</p>
+
+      <div class="front">
+        <h4 style="margin:0;font-size:20px">Preface <span class="st d">Draft written</span></h4>
+        <p style="margin:6px 0 0;font-size:16px">Why a father can't lie to his children, and how to read a book by someone who isn't a writer. <a href="#preface">Read it</a>.</p>
+      </div>
+      <div id="parts"></div>
+
+      <div class="part">
+        <p class="n">Afterwards</p>
+        <h3>The Chronicle</h3>
+        <p>A complete dated record of every incident in the period, each with its sources and archived copies, filterable by year and type and linked from the chapters. Plus a reading list of the writers, journalists and creators worth following, and a glossary.</p>
+      </div>
+    </section>
+
+    <section class="view" id="v-preface" hidden>
+      <p class="wip"><b>Draft.</b> The Preface as it stands, lightly edited.</p>
+      <h2 class="t">Preface</h2>
+      <p>I'm not a writer. I've never written a book before. Now I wish I had, because I desperately want to write this one and I don't have the skill. That's worse for you, the reader, who now has to suffer through it. Like listening to a toddler learning the violin.</p>
+      <p>But this isn't for you, dear reader. I'm writing it for my children. One day, dear daughters, you'll ask me what happened. And I won't be ready. My mind will flood with the madness of these last two years, my tongue will fail me, and my mouth will angrily vomit out the first heinous thing I can remember. I will have failed you.</p>
+      <p>So I'm going to write it down. Just for you. When you come to learn about this period, which is your history as Jews and as Israelis (and you are neither, but it is your history all the same), you will have at least one voice on it that you can trust.</p>
+      <p>Could a father lie to his children? Of course. Do I have ulterior motives? I do. I want you to think as I think. I want you in my tribe, on my side. All true. And yet I won't lie to you, because a lie could only harm you. I want you to thrive, and to thrive you need to know what's real. Not "my truth". The truth. The world as it actually is.</p>
+      <blockquote>There's no use believing there are tigers in the forest if there are none. And there's no use believing there are none when there are.</blockquote>
+      <h3>What this book is</h3>
+      <p>This isn't a book about the war in Israel and Gaza, though the war runs all the way through it. Others, closer to it and better qualified, will write that book. This one is about what happened here, in Britain, to British Jews, after October 7th, 2023: the marches and the silence, the friends who said nothing and the strangers who said too much, and the lies that spread faster than anyone could correct them.</p>
+      <p>I've called it <i>Palestinitis</i>. Not after a people, but after a condition: what happens when a cause becomes so consuming that its sufferers can no longer see evidence, feel sympathy for Jews, or notice their own contradictions. I watched it spread through my country. This book is my record of its symptoms.</p>
+      <p>I couldn't begin until the last living hostages came home. While they were still in captivity, it felt wrong to put any attention on us. Now I can.</p>
+      <h3>How to read it</h3>
+      <p>I will get things wrong. I know it already. I'll trust the wrong source, misread a good one, and fall into traps that a real journalist would step around. I'm an engineer, not a historian. What I can offer is the habit of my trade: test every claim against the evidence, and name every source so you can check it yourself. When I quote a post from social media, it's evidence of what people said, not proof of what happened.</p>
+      <p>So read this with an open mind, with scepticism, with questions. Read other sources too, and question them just as hard. You can at least trust that I am trying to lead you to the truth.</p>
+      <p>It's a warzone out there.</p>
+      <div class="pn"><a href="#contents">← Contents</a><a href="#ch-1">1. Who I am →</a></div>
+    </section>
+
+    <section class="view" id="v-ch-1" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 1 · The wound</p>
+      <h2 class="t">Who I am</h2>
+      <h3>A British Jew</h3>
+      <p>Who am I? It's important. I'm a British Jew. I'm a Bukharian Jew. I'm a father of three. I'm a husband. I'm an engineer. And I'm the son of an Israeli mother and an Indian-born father, both of them Bukharian Jews too.</p>
+      <p>The history of the Jews is such that we travel around a lot. And stay put a lot. And live in contradictions.</p>
+      <p>Raised in London. In a synagogue. My father was a beadle. I studied Torah. I read Rashi. Music. Wisdom. Deep thought. Questioning. My questions led me to leave the fold.</p>
+      <p>Israel. Visited every year. Family. Holidays. Sun. Beach. History. Happiness. Joy. Love.</p>
+      <p>Zionism. Zionist youth. An Israel tour at sixteen. Meaningless to me. Israel exists. Israel is strong. Zionism culminated in the birth of the state in 1948, so Zionism was over. That's what I thought. My family in Israel are the third generation to be born in that land. They have nowhere else to go.</p>
+      <p>Antisemitism. Secondary school. "Jew." Diversity. We all got along. We were all horrible to each other equally. There was antisemitism. There was every kind of bigotry. We were boys. We thought it was funny. We learned to get along.</p>
+      <p>Politics. President of the Jewish society at university. Operation Cast Lead. Dialogue with the pro-Palestinian students. They justified terrorism.</p>
+      <p>Never once was I taught to think badly of anyone else. To look down on anyone else. To think Jews were better than anyone else. We were who we were. We did what we did. We didn't think about anyone else when we did it. Our rituals. Our practices. Our holy days. Never taught to hate. "We must learn to get along" was the only message, really, about others.</p>
+      <h3>What qualifies me</h3>
+      <p>I was a mathematician until the age of about twenty. Then I studied engineering for about five years, and then I worked as an engineer specialising in safety cases. A safety case is a style of argument built to support safety claims with evidence and rigorous logic. You defend your arguments, look for the holes in them, substantiate them, check the evidence, question the evidence, weigh the evidence.</p>
+      <p>I'm not an author. I don't know how to write a book. I can write a technical report. I can tell a story. But I've never written a book: not a non-fiction book, not a history book. And I want to tell this story to my children.</p>
+      <h3>The diaspora</h3>
+      <p>"Diaspora" refers to the Jews scattered around the world after living in Israel in the early years of the Jewish nation. First the Babylonians came and destroyed the Temple, and the Jews were scattered eastward. Then the Romans came, and again the Jews were scattered.</p>
+      <p>Jews have lived all over the world, often in insular communities. Jews live in the UK and have not always been welcome here. In 1290 the Jews were expelled from England. They were allowed back more than 350 years later.</p>
+      <p>Plenty of others, plenty of actual authors, have written about the diaspora. I have no need to say what they have said better than they have said it. It is simply a fact of the world that not all Jews live in Israel. We are members of different societies. We are British Jews, despite what I am told on X.</p>
+      <div class="pn"><a href="#preface">← Preface</a><a href="#ch-2">2. October 7th →</a></div>
+    </section>
+    <section class="view" id="v-ch-2" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 2 · The wound</p>
+      <h2 class="t">October 7th</h2>
+      <p>It was Saturday morning. I was in bed, on my phone. I started seeing pictures coming through on social media, probably Twitter, I can't remember. I opened up Telegram to find out more.</p>
+      <p>Many years earlier, I got on Telegram during a different war. I don't remember whether it was Operation Cast Lead or another round, but I remember wanting live information, because BBC News and the other outlets weren't giving me what I wanted to know about what was happening in Israel.</p>
+      <p>So I jumped onto Reddit and scoured different subreddits for Telegram channel links. That's an interesting aside in itself: how the propaganda produced by Hamas and its allies found its way onto Reddit, pushed by activists or, I suspect, by networks more organised than they looked.</p>
+      <p>In France, an Iranian woman was convicted in 2026 of glorifying terrorism through a Telegram channel called "Axis of Resistance". Weeks later she was back in Tehran, and two French teachers Iran had held for three years were home. Iran called it an exchange. France denied it.</p>
+      <p>That morning I opened the Telegram channels I had joined years before, and there, being posted live in front of me, were the videos of Israelis being abducted, being butchered, being murdered. Posted by Hamas.</p>
+      <p>The Gazans who were carrying out these barbaric atrocities were not all wearing uniforms.</p>
+      <p>They didn't release the videos by accident. It was deliberate. In some cases they used the victims' own phones and accounts to stream the murders to the victims' families. One grandmother's murder was posted to her own Facebook page, where her grandchildren found it.</p>
+      <p>This is psychological terrorism. In a sense, I was also the intended target. Jews around the world. What was being done to their people, to their nation, hurt us too.</p>
+      <p>I didn't stop reading about the war. Even now, two years on, my mind is on the hostages, the soldiers, the war.</p>
+      <h3>The 47-minute video</h3>
+      <p>There is a 47-minute video I haven't watched: the Israeli army's compilation of the attackers' own footage, their bodycams and the victims' phones. I listened to an interview with the man who made it. Fascinating. Horrific. People still claim it didn't happen. It's propaganda, they say. They refuse to watch it.</p>
+      <h3>Barbarians at the gates</h3>
+      <p>An attack unlike any other. Barbarism not seen in a long time. Perhaps ISIS, and what they did to the Kurds and the Yazidis? But did anyone in the West side with ISIS? Yes, they did. Brits travelled out there to join them, hundreds of them.</p>
+      <p>Maybe it's not as distant as I thought. It just hadn't hit the Western world yet. But we're supporting the barbarians at our gates! They're inside the gates! Oh shit. Oh shit. Sorry, girls. I should have got you out of here already.</p>
+      <p>We cannot leave, so we must stay and fight. Ask your mother.</p>
+      <h3>How wrong I was</h3>
+      <p>I remember thinking, a little while after, that they had gone too far. That they had been too bold, too brazen, and that the world would see the horror they had inflicted on innocent people and be disgusted with them.</p>
+      <p>How wrong I was.</p>
+      <p>It's worth some analysis. Why was I so wrong? It's not just the failure of my compatriots to show moral courage. The ground had already been prepared. For years they had been preparing the ground in the West while they were digging tunnels in Gaza. Sinwar was not a fool.</p>
+      <p>A former US Air Force officer, Guermantes Lailari, has claimed that Israel found two Chinese army engineers in Hamas's tunnels and quietly sent them home. Israel has never confirmed it. If true, it tells you who else had an interest in those tunnels.</p>
+      <div class="pn"><a href="#ch-1">← 1. Who I am</a><a href="#ch-3">3. October 6th →</a></div>
+    </section>
+    <section class="view" id="v-ch-3" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 3 · The wound</p>
+      <h2 class="t">October 6th</h2>
+      <p>The line they often repeat is that the war did not start on October 7th. By this they mean that Israel was already committing atrocious crimes against the Palestinians, and that Hamas's war on that day was simply a reaction, an inevitable response.</p>
+      <p>On October 6th in Gaza, life was relatively normal. There was a security fence and there was a blockade, and these were there for the security of Israel. If people in Gaza (I don't mean all Gazans), if people in Gaza were not trying to kill Israelis, there would be no fence and no blockade.</p>
+      <p>People in Gaza worked in Israel. On October 6th about 18,500 Gazans held permits to work in Israel. They would leave every day to work in the towns and villages around Gaza, in Israel proper. They crossed through the checkpoint, passed through the fence and went to work for Israelis. They were not coerced. They applied for permits, and they were granted them.</p>
+      <p>Gazans also came to Israel for medical treatment. Israeli volunteers would go to the border to collect patients and drive them, in their own cars, to Israeli hospitals, and bring them safely home again. On October 7th, six of those volunteers were murdered and seven were taken hostage.</p>
+      <p>There were shops in Gaza. There were restaurants and tower blocks, a beachfront, villages. There were nice areas and not so nice areas. There were hospitals, schools and UN facilities. There was hardship too, real hardship: high unemployment, power cuts, many families living on aid. But it was not a refugee camp of tents with no running water and no food. Gazans filmed themselves proudly in their cities and towns, showing the world how proud they were of where they lived. And rightly so.</p>
+      <p>And the rockets. Israel left Gaza in 2005. The rockets had started four years earlier, and they didn't stop. The wars followed, and the fence grew into a wall above and below ground. Lonerbox has some great analysis on this.</p>
+      <div class="pn"><a href="#ch-2">← 2. October 7th</a><a href="#ch-4">4. The hostages →</a></div>
+    </section>
+    <section class="view" id="v-ch-4" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 4 · The wound</p>
+      <h2 class="t">The hostages</h2>
+      <p>I don't talk about the hostages in this book nearly enough. They are what stopped me writing it for two years. I only put pen to paper after the last living hostages were released. Even now, I still campaign for the bodies (insofar as you could call what little I do a campaign. I am sorry. I will do more.)</p>
+      <p>It felt inappropriate to write this while they were still held. I wanted all attention to be on them. Not on us. Not on me. Now it feels OK.</p>
+      <p>Someone told me there is a Jewish idea that you should do nothing that extends a captive's time in captivity, or makes their suffering worse. I could not have known what publishing might do. In any case, this book is for my daughters. But I'm starting to think that others might want to read it too.</p>
+      <p>Hostages are in Jewish history. Abraham rescues his nephew Lot from captivity. Samson is held captive in Gaza and brings the temple down on his captors.</p>
+      <h3>Two degrees of separation</h3>
+      <p>So, my daughters, what about the hostages? I can talk about the pain their captivity caused British Jews. But I won't pretend it compares to what Israel felt. So many people were killed, so many taken, that it touched the entire country. No one was more than a degree or two of separation away. Three was unheard of. You should be so lucky to be spared that pain. We in Britain were largely spared that acute pain. Not all of us. But we were not as close. I was not as close. And I have family in Israel. So do many British Jews.</p>
+      <p>There were British hostages, too. Emily Damari. Eli Sharabi. Nadav Popplewell, who died in captivity. Eighteen British nationals were killed on October 7th or died in Hamas's hands.</p>
+      <h3>The posters</h3>
+      <p>At first, I remember saying to my wife that the hostage posters were designed to inflame and antagonise. Red background. Emergency. Danger. What would it help to rub it in everyone's face here? Keep it quiet. Talk about it amongst ourselves. Let it be worked out behind the scenes. I knew people would be angry. I did not expect them to respond the way they did.</p>
+      <p>They tore them down, in London and in cities all over the world, and filmed themselves doing it. In Edgware, police officers were filmed taking posters off a chemist's shutters to keep the peace.</p>
+      <h3>What they said about the hostages</h3>
+      <p>The hostages became a feature of the discourse between the two camps. We want them released. We expect everyone to want them released. Surely there can be no argument that they are innocent. Wrong!</p>
+      <p>They don't want to hear about them. They don't want to talk about them. They certainly don't want to see them on posters. The rebuttal takes a few forms.</p>
+      <p>What about the Palestinian hostages? Surely you must be mad. Terrorists in Israeli jails. Not all, it's true. Some are held without trial, under administrative detention or Israel's unlawful-combatants law. I don't defend every case. It's a complex issue, and Israel is surely at fault in some of it. But hostages? Are we trading them for something? Is that why we arrested them? The spin is hard to get my head around. Do they have access to medical care? Yes. Does the Red Cross visit them? Not since October 7th: Israel stopped the visits because the Red Cross never once got to see our hostages. Now I'm in tit for tat. Israel does not take hostages. It cannot be that we would kidnap a child for no reason. And even if every accusation were true, it is hard to look past the pictures and videos of the Bibas family. And there are other families. Other children. Elderly. Disabled. Can a child really be guilty of the settler-colonial occupation you're so angry about?</p>
+      <p>Look how distracted we are. Should we release the Bibas babies from Hamas captivity? Unsure. Not unless 200 babies are also released from Israeli prisons. Don't have 200 Palestinian babies? Then no dice. Better go get some.</p>
+      <p>Should they have been taken at all? When you consider what is meant by "by any means necessary", and the notion of a child settler, it's hard for them to see how the hostages weren't valid targets. Was he going to grow up to serve in the army? Is he a soldier who's just very off duty, and in eighteen years will finish his break and pick up a gun? Then valid? And the elderly, the disabled? They've already committed their crime of living in Israel. No Jews are innocent, it seems, if they live in Israel.</p>
+      <p>History, shmistory. This does you a disservice. Saying "history" isn't an argument. The Holocaust doesn't justify atrocities. War crimes committed by Israel are not lessened by Jewish suffering. But there is a good reason why Jews live there. There is an argument for why it is right and just for Jews to live there. There is a strong argument for Jewish self-determination in that land. It need not be at the expense of Palestinian statehood, life and self-determination in that land too. There is no other land, but there are other partition plans, if you catch my drift.</p>
+      <p>They argue that Hamas was right to take them. They had no other choice. It was the only way to free their people. You would have done the same. They treated them well. The Israelis fell in love with their captors. They didn't want to leave. Look at the kisses and smiles. There were cakes.</p>
+      <p>You too would have done the same. It is the only way to get a Palestinian state. Gaza wasn't occupied as such, but there was a blockade. It was the only way.</p>
+      <p>It's the only way to dismantle the state of Israel. If they're afraid of us, of our terror, they will leave.</p>
+      <p>That last claim is the only one that sounds honest. Not true, but what they actually believe. I don't think Hamas would make the first two arguments, and I certainly don't think they believe them. They want Israel gone. They care little for their people in the jails (they care for their fighters, not the others). And they care nothing for a Palestinian state smaller than the whole. Only all of it. The right of return.</p>
+      <p>Ultimately, they can and do justify terrorism with the goal of destroying the state of Israel. The Jews would be massacred. There's no way around that. Maybe we should move to Mexico?</p>
+      <h3>Innocent</h3>
+      <p>We couldn't get people to agree the hostages were innocent. We couldn't get people to agree they deserved to be released. I would happily agree that innocent Palestinians in Israeli jails must be released. Can we see the evidence of innocence? I would settle for no evidence of guilt.</p>
+      <p>Haviv Rettig Gur describes the difficulty. There are shootings on Israel's border with the West Bank, day after day for a week. Intelligence, a tip-off from a Palestinian informant, leads to an arrest. The shootings stop immediately. No gun is found. Should Israel release him? The shooting has stopped. Do you want it to start again? The detention is extended. No crime has been proven. Can it be handed to the Palestinian Authority to investigate? Is this man innocent? It's not so clear-cut. But he's no baby stolen from his crib, at least.</p>
+      <p>They won't agree to the hostages' release. Innocent Israelis held hostage is now OK. You're with the hostage-takers of the Munich Olympics and of Entebbe. It's a tried and tested tactic. Not always soldiers. Often just Jews.</p>
+      <p>Can we get people to admit the hostages exist? To think about them? To remember them? To sympathise with them, dare I say? Bupkis. They take the posters down. Don't come out here asking for sympathy for these people. Let them rot until the land is returned. Let them languish until Palestine is free.</p>
+      <p>Not innocent. Not deserving of their freedom. Not even real.</p>
+      <p>Great. Where do I start from this?</p>
+      <p>They are real. They are innocent. They should be free. Israel must fight for their freedom. We should commend them and support them.</p>
+      <p>I hate the notion of "supporting" them. Most of the time it means little more than a feeling, an opinion. I like Israel. That's all it means. Or I like-support Palestine. Vapid.</p>
+      <p>I know one man whose support for Ukraine was real: he drove trucks full of equipment across Europe and delivered it to the Ukrainian fighters. There is material support for Israel and for Palestine too, and that is also what I mean. But in this game of taking sides, we should side with Israel. Clear as day. And yet somehow it is hard to see today. Where did all this fog come from? I'm sure I saw two little ginger boys just over there a minute ago.</p>
+      <div class="pn"><a href="#ch-3">← 3. October 6th</a><a href="#ch-8">8. Hatred and violence →</a></div>
+    </section>
+    <section class="view" id="v-ch-8" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 8 · The symptoms</p>
+      <h2 class="t">Hatred and violence</h2>
+      <h3>Psychological terrorism</h3>
+      <p>Sometimes antisemitism looks like this. Someone gets upset and the outburst happens: "You fucking Jew!" They shout it at me angrily. They mean it as an insult. I'm taken aback. I didn't even know they harboured that sentiment. They have always known I am a Jew and never once said anything, or asked anything, or did anything. They hid it.</p>
+      <p>"Excuse me?" I reply. I want to inquire. What did they mean? Why do they think this is an insult? Would they be insulted to be thought a Jew? Is a Jew a bad thing to them?</p>
+      <p>"Well, you are a Jew, aren't you?" And they're off the hook.</p>
+      <p>Yes, I am, I must admit to myself. With Jews there's not always a need for a special word. Sure, we have them. Yid. Kike. But just "Jew" works fine. To them it has become a dirty word. "Don't call me a Jew," they would say. And I would be right to be insulted to hear them say it. I am a Jew. It was true. It was still antisemitism. And now I know he's not my friend.</p>
+      <h3>The Amsterdam pogrom</h3>
+      <p>In Amsterdam in November 2024, Israeli football fans were hunted through the streets after a match. First came the way it was reported. Then came the evidence: court hearings, convictions, and messages recovered from phones, including the words "Jew hunt". Some of the visiting fans had behaved badly the day before, tearing down Palestinian flags. I won't pretend otherwise. But the courts found organised attacks on people because they were Israeli or Jewish.</p>
+      <p>Since then, an attempt is always made to muddy the water. To make it seem like there's no truth at all. We can never really know what happened, so the truth must lie somewhere in between. It's a dirty tactic.</p>
+      <p>Beware, my child. These days there's plenty of evidence. Video. Reports. Testimony in court. The messages themselves. It's not always a spectrum. Some things we can say with certainty. As a scientist I want to qualify that and say it is always a spectrum, but my point is that after a certain degree of confidence (you decide), you can set aside your doubt, say "I believe this happened like this", and tell anyone who argues that you're too sure of yourself to piss off. Politely.</p>
+      <h3>Red triangles</h3>
+      <p>The red triangle is a symbol used by Hamas in the propaganda videos it released during the war.</p>
+      <p>They try to blow up a tank and film themselves doing it. You see fighters climbing out of a tunnel, running across the ground and firing an RPG at a tank, or throwing a bomb at it. The video pauses, a small red triangle appears above the Israeli tank and flashes, and there are beeps. This tells the audience: this is the enemy, this is who we are about to kill. Then there's an explosion, the video cuts out, and Hamas has shown itself courageous and noble, brave enough to take on Israel on the battlefield.</p>
+      <p>What often really happened is that the tank had what is known as the Trophy system, which fires a small projectile when it detects an incoming RPG and blows it up before it hits. It doesn't work against bombs strapped directly to a tank, or against roadside bombs, and Hamas did destroy some tanks. But most of the time Trophy shot the rocket down. So the videos cut away. You rarely see the aftermath.</p>
+      <p>The red triangle marks Hamas's enemy: the target of its violence, the people it is about to kill.</p>
+      <p>And this is the symbol that has appeared on British streets: sprayed on smashed bank branches, painted on Churchill's statue in Parliament Square beside "globalise the intifada".</p>
+      <p>It is also part of the Palestinian flag, and the Jordanian one; both come from the flag of the Arab Revolt of 1916. But a red triangle on a flag is not the same thing as a red triangle over a target.</p>
+      <h3>Throat-slitting gestures</h3>
+      <p>The throat-slitting gesture seems to appear at a lot of protests when the pro-Palestinian marches come within sight of the pro-Israel crowds. I have never seen footage of anyone on the Israeli side make the gesture at anyone on the pro-Palestinian side. I have seen it the other way many times.</p>
+      <h3>The concert</h3>
+      <p>Coldplay, Wembley Stadium, August 2025. Ninety thousand people. The camera picks two women out of the crowd and puts them on the big screen. Chris Martin asks, quite innocently, where they're from. They answer, quite honestly (one of them later said they'd thought about saying Malta), that they're from Israel. Part of the crowd boos.</p>
+      <p>Martin had to react. He didn't mean to bring Israel into his show. He was not prepared. He tried to calm the crowd. "I'm very grateful that you're here as humans," he said, "and I am treating you as equal humans on earth, regardless of where you come from or don't come from." And then: "Although it's controversial maybe, I also want to welcome people in the audience from Palestine."</p>
+      <p>In doing so, he accepted the crowd's premise: that two young women at a concert had something to answer for. It was his chance to stand up for them. He could have rebuked the crowd, politely. He could have said: I understand why you're booing, but we mustn't boo these people. There is a war, but there is no war here. These two women came to enjoy the music. As far as we know they have done nothing wrong. Do not hate the innocent.</p>
+      <h3>Eurovision</h3>
+      <p>Eurovision is supposed to be non-political, and Israel's simple presence was treated as a political act.</p>
+      <p>In 2024 Israel's song, "October Rain", was rejected as too political and had to be rewritten. In 2025 Israel sent Yuval Raphael, who survived the Nova massacre by hiding under bodies in a roadside shelter. She had the courage and strength to stand before the world and sing. Everyone should have supported her.</p>
+      <p>There was great fear before the contest that she would get very few votes, and it would be clear that the world hated us. Instead, the public voted her first in Europe. The juries gave her 60 points, and she came second. I believe the juries were afraid to reward Israel, and that their judgement was tainted.</p>
+      <h3>A pariah state</h3>
+      <p>At Glastonbury in 2025, broadcast live by the BBC, a band led the crowd in chanting "Death, death to the IDF". The antisemites have never had so much fun.</p>
+      <p>Indonesia refused visas to Israel's gymnasts for the 2025 world championships in Jakarta. The International Olympic Committee responded by ending talks with Indonesia about hosting Olympic events, and told sports federations not to hold events there. Some Indonesians were very angry about this. Indonesia is one of the most populous Muslim countries in the world, but it isn't a fanatical one. Its president had just ended his speech to the UN General Assembly with a call for peace, and the word "shalom".</p>
+      <p>Someone posted on X that they were furious because Israel has literally killed Palestinian Olympic athletes. That may be true: there may have been athletes in Gaza, Olympic hopefuls among them, who died in the war. What is not true is the implication that Israel went into Gaza to kill people because they were athletes. Israel will always insist that the innocent people who died were not the targets, but collateral damage in a war against Hamas.</p>
+      <p>And so I want to raise the counterpoint: the Munich Olympics in 1972, where Palestinian terrorists murdered eleven Israeli athletes and coaches. A well-documented act of terrorism of which many Palestinians were, and still are, very proud. They consider the killers heroes, martyrs for their cause, and the athletes fair targets. There was no war in Munich in 1972. It was a sports festival.</p>
+      <p>This is an inversion of truth.</p>
+      <h3>Historic hatred</h3>
+      <p>"The Jews got kicked out of 109 countries. It must be their fault." The argument goes: if a man was kicked out of 109 bars, whose fault would you think it is? This is a trap. We don't know. The inference is flawed. Consider a black man in the American South going to 109 different bars in the era of the Jim Crow laws. Would we blame him too?</p>
+      <p>Historical analysis is more rigorous than this childish and intentionally misleading form of "argument". It is simply an attempt to deceive for their own ends, and possibly because they themselves have been deceived. I ate this shit; now I must make others eat it too. They want to pretend we are all as stupid as they are. Don't be. Be smarter than that. Let's look at each of those 109 countries in turn. Perhaps it was the Jews' fault. Let's go in with an open mind. Perhaps we'll find that in some cases it was not. Or in all cases it was not. Maybe the cases are linked: one country thinks, well, they kicked them out, maybe I should too. And the number itself doesn't survive scrutiny: the lists behind it count the same places again and again.</p>
+      <p>This is a retelling of the classic trope: "the Jews must have done something to be so hated". As a Jew, I can tell you I don't have to do anything at all. The hatred is entirely the hater's, and the problem is the hater's, until they choose to do violence against me. Then it becomes my problem too.</p>
+      <p>Jews can live their lives quietly and happily. We don't go around trying to hurt anyone, or steal their land, or swindle them. We are quite happy to be left alone. We thrive when left alone. We have everything we need to make our lives great successes. We are smart. We are kind. We are strong. We are funny. We have hope. We try.</p>
+      <div class="pn"><a href="#ch-4">← 4. The hostages</a><a href="#ch-9">9. The silence of my countrymen →</a></div>
+    </section>
+    <section class="view" id="v-ch-9" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 9 · The symptoms</p>
+      <h2 class="t">The silence of my countrymen</h2>
+      <h3>Work</h3>
+      <p>At my desk. "It's not antisemitism, it's anti-Zionism." Silence on this issue alone.</p>
+      <p>At work one time, I was talking about Israel with a sympathetic colleague. Someone else walks up, and we cautiously mention the topic, and my personal connection. "Oh yeah. I know some Palestinians, and it's really hard for them." I have sympathy for them. But it's not the same, and it's not the time. We're doing Jewish sympathy now. Can I have a moment without it being about them too?</p>
+      <h3>Socially</h3>
+      <p>At the pub: "Israel rapes too." Silence from the others. Discomfort with the confrontation. Not the right place.</p>
+      <p>Talking to friends. They don't know. They don't know what to believe. Accusations of genocide. Losing good friends who appear to support Hamas. I would have done that too.</p>
+      <h3>The neighbour</h3>
+      <p>My neighbour asks me, "When will it end?", meaning Israel's "genocide". My answer: when they stop trying to kill us. Our wives tell us to drop it. He wants my family to stop defending themselves from people devoted to murdering them. Charming. He is a good neighbour otherwise.</p>
+      <p>He is misguided. He is well liked. A socialist, albeit a champagne socialist. He cares for others, or so he claims, and so it is widely believed. I don't see much of it, but neither do I care whether he is a kind man or just a man. There are all sorts. As long as he isn't hurting anyone.</p>
+      <p>But this idea that Israel must stop is born of his idea of himself: that he is a good man. This is a righteous cause for him. One he must stand behind.</p>
+      <p>"Israel must stop fighting. Defeating Hamas is impossible, so why keep trying?" That's one for the arguments chapter, but it's easy enough to answer. One Hamas fighter is less deadly than a hundred, so even if I can't kill the last one, I can finish their capabilities. "You make more fighters." Not a point I concede, and a fighter with no bullets is less threatening anyway. "You cannot kill an idea." I can, and I will. Plenty of ideas have been killed before, and you don't have to kill everyone who believes them. Look at Japan. Germany. Bad ideas should die.</p>
+      <p>"Israel must stop fighting." Israel must win. "Israel should lose, so the Palestinians can live." If Israel loses, more innocent Israelis will die. Are they worth less than the Palestinians? I won't die to protect my enemy. "The Palestinians are not Hamas." Then they should fight with me, or get out of the way. "That's colonial ethnic cleansing." And so on.</p>
+      <p>His heart is in the right place. But he's lost in a moral swamp that was laid for him as a trap. No doubt, if he had been attacked, he would not be arguing to end the fighting while his family was still held hostage. However righteous it might seem to him.</p>
+      <h3>Maybe they're just busy</h3>
+      <p>Maybe most Brits don't hate us. Maybe they're just busy. That's how I felt about Ukraine. What was I supposed to say? Sorry about the war your people are going through. You have my sympathy. But I'm not picking up a gun. I'm busy, you see, with the nice life I'm leading here. I would. But the war isn't here yet. I still have a bit of time before I'm in the shitter too. Best of luck, though.</p>
+      <p>It's fair enough. Profoundly dumb and short-sighted. But who's going to be the first to jump into danger if they don't have to? Britain is sending arms and money. If they want to draft us, we'll go. There are countries closer to the front that can volunteer, their risk is greater, and so on with my excuses for being a coward. We should all fight alongside the Ukrainians against Russia. Just not me first. It's not an easy thing to say. And it's the same with the Brits. Sucks to be you, mate. Better not say anything. But honestly, I'd rather hear anything now. Even that.</p>
+      <h3>Publicly</h3>
+      <p>After October 7th, the FA refused to light Wembley's arch in Israel's colours, though it had done it for Ukraine, France and Turkey. Then, rather than explain why Israel was different, it stopped lighting the arch for anyone.</p>
+      <p>What about the women? Why didn't women's groups stand up against the rape of Jewish women, of Israeli women? What happened to "believe all women"? UN Women took almost eight weeks to issue a full statement. "#MeToo unless you're a Jew." A documentary was made, <i>Screams Before Silence</i>. It took Sheryl Sandberg to make it.</p>
+      <h3>Politicians</h3>
+      <p>Antisemitic incidents in Britain doubled after October 7th. Jews, about half of one per cent of the population, are the most targeted religious group per head. Islamists have carried out many of the deadliest attacks in Britain, from the Manchester Arena to Heaton Park. Yet every statement about antisemitism had to be balanced with one about Islamophobia, as if the two were the same problem in the same place. It was a constant theme. So infuriating.</p>
+      <p>There are reports of the Muslim Brotherhood operating in the UK. I don't really know, and I'm not going to look into it. I believe there are malign actors organising and coordinating this campaign of the last two years, but I'm not going to put together a watertight case. It's just my belief.</p>
+      <h3>Purity tests</h3>
+      <p>The Jewish purity test. Jews who apologise for what "they" have done and condemn Israel might be spared. After the Heaton Park synagogue attack, I watched a video of a woman who refused to take one. Good for her.</p>
+      <h3>Family</h3>
+      <p>Girls, I think this section is going to be the hardest to write, because your mother has been amazing for two years. She has watched me crumble and stand back up, and crumble and stand back up, and crumble again and again, as the horror unfolded around me. I've been stressed and angry. I shouted at you, and I shouldn't have. Your mother is a saint.</p>
+      <p>It's hard for her to believe what I tell her sometimes. She listens to me. She knows me and she loves me. But sometimes she can't fathom what I'm saying. Surely not. Then I show her the evidence, and she knows it's true. She can't tell other people. What I've told her becomes a little secret. She's not a confrontational person. She doesn't want to argue all the time with her colleagues and her friends about the travesty unfolding in British society right now.</p>
+      <p>And yet I want her to. I want her to fight for my family, for our tribe, for our people. They weren't her people, but when she married me they became her people.</p>
+      <p>And I know that she loves you, and this trouble is coming for you too. She must fight to protect you.</p>
+      <p>The last two years have created a schism between us.</p>
+      <div class="pn"><a href="#ch-8">← 8. Hatred and violence</a><a href="#ch-12">12. Anti-Zionism →</a></div>
+    </section>
+    <section class="view" id="v-ch-12" hidden>
+      <p class="wip"><b>Draft.</b> Written but not final. Sources are being checked and added.</p>
+      <p class="kicker">Chapter 12 · The diagnosis</p>
+      <h2 class="t">Anti-Zionism</h2>
+      <h3>Accidental antisemitism</h3>
+      <p>It's antisemitism by accident. Convenient antisemitism. The Venn diagram is one circle, but not by design. Pure chance. After all, they didn't make the Jews do the genocide. That's the argument.</p>
+      <p>They've never gone after another war in this fashion. Smeared the victim so completely, lied so persistently. And there are other wars, even other genocides. Yemen. Sudan. Syria. A Brussels-based group, the Hind Rajab Foundation, combs Israeli soldiers' social media and files war-crimes complaints against them when they travel abroad. In January 2025 a reservist on holiday in Brazil had to leave the country. I can't think of another army whose ordinary conscripts are hunted this way. The calls are only against the Jewish state and the Jewish people. Uniquely.</p>
+      <p>And the argument that they are not antisemitic: you don't know why we're doing it. How can you know my mind? I'm doing it because of what you did. It's your own fault. Not because of who you are.</p>
+      <p>It begs the question: if anyone else had done it, would you treat them this way? Of course, there is no answer. The mob cannot take questions. "I can't speak for everyone," each one might say, "but I have nothing against the Jews. Here's a Jew marching with us. My friend is a Jew." And so on. It's just an accident that they picked this war to start with.</p>
+      <p>I'm not convinced.</p>
+      <h3>Peter</h3>
+      <p>It's a bit like being at secondary school. This didn't happen to me, but I can imagine how it goes.</p>
+      <p>There's a boy in my class, and he doesn't like Jews. He makes a lot of statements about how he doesn't like Jews. Sometimes, when no one is looking, he spits on me. But he hasn't beaten me up. I think he wants to, though. He knows I'm a Jew. One day in the corridor I throw a crisp packet at a bin and miss. He sees his chance and jumps me. "Littering, are you, Jew boy?" And he lays into me. "No!" I scream. "I was trying to put it in the bin. I was about to pick it up." But it's too late. He found an in, and he took it.</p>
+      <p>After a while a teacher passes and breaks it up. I'm not sure how long they stood and watched. "Break it up, you two." I haven't landed a blow. "What's happened here?"</p>
+      <p>"Jew boy was littering," he says.</p>
+      <p>"He beat me up because I'm a Jew," I reply.</p>
+      <p>"Well, that's a serious accusation. You're saying you weren't littering?" The crisp packet is still on the ground. "What's that, then? Off you go, Peter."</p>
+      <p>Peter has never been concerned about litter. Never mentioned it. He litters a lot, actually. But most telling is that, before or since, he has never once said anything to anyone else about not putting something in the bin. It just hasn't happened. It's not the strongest proof. Maybe that morning he woke up feeling particularly righteous about the state of our planet, and by lunchtime, after taking it out on me, the feeling had passed. Maybe he realised that wasn't the best way to protect the environment, and chose not to do it again. We're being too generous, of course. The point is that, by design, it's not something I could ever prove. And, by design, it's something I will know to be true. The frustration is part of his pleasure.</p>
+      <p>But we all know. Peter knows. The teacher knows. I know. The other children know. And now we know it's OK to beat up the Jews. You just need some plausible cover. Don't be too open. Yet. I make sure not to throw crisp packets again. Peter has no need to be careful. In fact, only the Jews are careful with their rubbish at my school. People think quite highly of us for it. We don't feel safe.</p>
+      <p>There are a few things that make this work for Peter. The first is that he knows no one will intervene. If he thought the injustice of his assault would be challenged, if one of my friends would step in to protect me, he'd be at a loss. Two on one are not odds he wants. So too, the pro-Palestine movement spent years smearing Israel, and when the time came: silence from my countrymen, or worse. My isolation is important. The deniability is a minor concern; it really doesn't matter how big or small the infraction was. The support of authority is the other thing. He's seen how this teacher treats me. Maybe he got the nod earlier that day. So too with the UN.</p>
+      <p>My big brother Donny is at the school too, though. He'll show up eventually, I hope.</p>
+      <h3>Righteousness</h3>
+      <p>At Entebbe in 1976, the hijackers separated the Israeli and Jewish passengers from the rest. When a survivor of the camps showed the German hijacker Wilfried Böse the number on his arm, Böse protested: "I'm no Nazi! … I am an idealist."</p>
+      <p>Worth it for the cause. Zealots. Righteous.</p>
+      <div class="pn"><a href="#ch-9">← 9. The silence of my countrymen</a><a href="#contents">Contents →</a></div>
+    </section>
+
+    <section class="view" id="v-contact" hidden>
+      <h2 class="t">Contact</h2>
+      <div class="card">
+        <p>To get in touch about the book, write to:</p>
+        <p class="mail">palestinitisbook@gmail.com</p>
+        <p style="margin:0" class="sans">Or email <a href="mailto:palestinitisbook@gmail.com">palestinitisbook@gmail.com</a> directly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Herbert Pagani. Palestinitis is a work in progress.</footer>
+</div>
+
+<script>
+{
+const PARTS=[
+ {id:'p1',n:'Part I',name:'The wound',d:'October 2023. Certainty, then shock.',ch:[
+  ['Who I am','A British, Bukharian Jew: son of an Israeli mother and an Indian-born father, raised in a London synagogue, an engineer who weighs claims against evidence for a living. Why that matters for everything that follows.','Drafted',['A Bukharian Jew','School','Israel every summer','University and Cast Lead','Leaving the fold','What qualifies me']],
+  ['October 7th','Saturday morning, in bed, watching the massacre stream live on Telegram, and believing the world would be disgusted with Hamas. How wrong I was.','Drafted',['The morning','"They have gone too far"','Psychological terrorism','What happened that day','The 47-minute film','Denial']],
+  ['October 6th','"It didn\'t start on October 7th." What Gaza was like the day before, why the fence and the blockade existed, and what the slogan is really for.','Drafted',['Gaza the day before','Why the fence exists','What the slogan is for']],
+  ['The hostages','Why I couldn\'t write this book until the last living hostage came home. The posters, what people said about the captives, and my answer: they are real, they are innocent, they should be free.','Drafted',['Why I waited','Who they were','Hostages in Jewish history','The posters','What they said','My answer']]
+ ]},
+ {id:'p2',n:'Part II',name:'The symptoms',d:'How Britain responded, 2023 to 2025. A witch hunt in five settings.',ch:[
+  ['The streets','The street where I played chess at sixteen, celebrating on October 7th. The weekly marches, the chants, and why nobody drew a line at antisemitism.','Partial',['What is a witch hunt?','The weekly marches','The chants','No line on antisemitism','Direct action','Fear in London']],
+  ['The institutions','The BBC, the universities, Wikipedia, schools, the NHS, the police and the UN: the places that were supposed to hold the line.','Partial',['The BBC','Universities','What happened to the wiki','Schools','Medicine and its regulators','Police and prosecutors','The UN and UNRWA']],
+  ['Culture and celebrity','Concerts, Eurovision, festivals, sport and celebrities, and what it meant to be booed for being Israeli.','Partial',['Concerts and festivals','Eurovision','Banning Jews from the arts','Sport','Celebrities']],
+  ['Hatred and violence','"You fucking Jew." From a slur in a familiar voice to synagogue attacks, Amsterdam, and the red triangle on British streets.','Drafted',['Psychological terrorism','Violence in Britain','Jews around the world','The Amsterdam pogrom','Red triangles','Historic hatred']],
+  ['The silence of my countrymen','Colleagues, friends, a neighbour, politicians, and my own family. Why decent people said nothing, and whether they were just busy.','Drafted',['Work','Friends','The neighbour','Maybe they\'re just busy','What about the women?','Politicians','Purity tests','Family']]
+ ]},
+ {id:'p3',n:'Part III',name:'The diagnosis',d:'Why it happened: how we lost our bond to reality.',ch:[
+  ['Is there truth?','Does truth matter, does it exist, and why does exposing a lie no longer slow it down? Evidence laundering, staged footage, and the tricks that kill a conversation.','Partial',['Does truth matter?','Does truth exist?','The evidence laundry','Staged footage','Ways of destroying a dialogue','Why people believe it']],
+  ['The arguments','Each of the big claims made about the war, set out fairly, with the evidence and my answer. An engineer\'s safety case, applied to a war of words.','Outline',['"It\'s a genocide"','"Trade for them, don\'t destroy Hamas"','Hospitals','Civilian casualties','The pagers','Aid and starvation','Apartheid','Claims that fell apart']],
+  ['Anti-Zionism','A boy, a crisp packet and a teacher who looks away: how antisemitism finds plausible cover. What anti-Zionists think Zionism is, and what Jews think it is.','Drafted',['Accidental antisemitism','What they think it is','What we think it is','Jews\' connection to the land','Righteousness and zealotry','Escalators to violence']],
+  ['The truth-tellers','The people who kept telling the truth when it didn\'t get through: historians, soldiers, podcasters, a food reviewer and a boxer. What makes someone worth trusting.','Drafted',['The information war','What makes someone trustworthy','Debaters and streamers','The Babka King','Courage']]
+ ]},
+ {id:'p4',n:'Part IV',name:'The prognosis',d:'After the hostages came home.',ch:[
+  ['Damage and fallout','What these years cost Gazans, Israelis, British Jews, and Britain itself. Jews as a society\'s inoculation, and what it means when they start to leave.','Outline',['To Gazans','To Israelis','To British Jews','To Britain']],
+  ['Go out and learn','A letter to my daughters. "Do your own research" doesn\'t mean TikTok. Go and see, question everyone, learn about hatred of every kind, and keep hoping.','Outline',['What real research looks like','Go and see','Learn about hatred','What I hope for you']]
+ ]}
+];
+const READ=[1, 2, 3, 4, 8, 9, 12];
+let k=0;
+document.getElementById('parts').innerHTML=PARTS.map(p=>`<div class="part" id="${p.id}"><p class="n">${p.n}</p><h3>${p.name}</h3><p>${p.d}</p>${p.ch.map(c=>{k++;return `<div class="ch"><div class="num">${k}</div><div><h4>${c[0]}<span class="st${c[2]==='Drafted'?' d':''}">${c[2]==='Drafted'?'Draft written':c[2]==='Partial'?'Partly drafted':'Outlined'}</span></h4><p>${c[1]}</p><ul>${c[3].map(s=>`<li>${s}</li>`).join('')}</ul>${READ.includes(k)?`<p style="margin:12px 0 0"><a class="read" href="#ch-${k}">Read the draft →</a></p>`:''}</div></div>`}).join('')}</div>`).join('');
+
+const views=['home','contents','preface','contact',...READ.map(n=>'ch-'+n)];
+const navLinks=[...document.querySelectorAll('nav a')];
+function show(name,part){
+  if(!views.includes(name))name='home';
+  views.forEach(v=>document.getElementById('v-'+v).hidden=v!==name);
+  navLinks.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+name?'true':'false'));
+  if(part){const el=document.getElementById(part);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});return}}
+  window.scrollTo(0,0);
 }
-darkBtn.addEventListener('click', ()=>{
-  document.body.classList.toggle('dark');
-  localStorage.setItem('darkMode', document.body.classList.contains('dark'));
-});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-part]');if(!a)return;e.preventDefault();if(location.hash!=='#contents')history.pushState(null,'','#contents');show('contents',a.dataset.part)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
-// --- Remember last read chapter ---
-window.addEventListener('beforeunload', ()=>{
-  const active = document.querySelector('nav.chapter-list a.active');
-  if(active){
-    localStorage.setItem('lastChapter', active.getAttribute('href'));
-  }
-});
-window.addEventListener('load', ()=>{
-  const last = localStorage.getItem('lastChapter');
-  if(last && !location.hash){
-    history.replaceState({}, '', last);
-  }
-});
-
-// --- Smooth scroll to top on chapter switch ---
-function smoothScrollToTop(){
-  const reader = document.querySelector('main.reader');
-  reader.scrollTo({ top: 0, behavior: 'smooth' });
+const root=document.documentElement,btn=document.getElementById('theme');
+function isDark(){const t=root.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){btn.textContent=isDark()?'Light mode':'Dark mode'}
+try{const s=localStorage.getItem('pal-theme');if(s)root.dataset.theme=s}catch(e){}
+label();
+btn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('pal-theme',root.dataset.theme)}catch(e){}label()});
 }
-links.forEach(link => {
-  link.addEventListener('click', () => setTimeout(smoothScrollToTop, 150));
-});
+</script>
 
-// --- Anchor links for subheadings ---
-document.querySelectorAll('.chapter-content h2, .chapter-content h3').forEach(h => {
-  const id = h.textContent.trim().toLowerCase().replace(/[^\w]+/g, '-');
-  h.id = id;
-  const anchor = document.createElement('a');
-  anchor.href = '#' + id;
-  anchor.textContent = ' #';
-  anchor.style.textDecoration = 'none';
-  anchor.style.opacity = '0.4';
-  anchor.style.marginLeft = '4px';
-  anchor.addEventListener('mouseenter', ()=>anchor.style.opacity='1');
-  anchor.addEventListener('mouseleave', ()=>anchor.style.opacity='0.4');
-  h.appendChild(anchor);
-});
-
-
-// --- Fade-in effect when showing a new chapter ---
-function revealChapter(el) {
-  requestAnimationFrame(() => {
-    el.classList.add('visible');
-  });
-}
-
-// Modify showById() to use the fade-in
-const oldShowById = showById;
-showById = function(id){
-  // hide all chapters and contact
-  chapters.forEach(c=>{
-    c.hidden = true;
-    c.classList.remove('visible');
-  });
-  contactSection.hidden = true;
-
-  // remove active
-  links.forEach(a=>a.classList.remove('active'));
-
-  if(id === 'contact'){
-    contactSection.hidden = false;
-    document.querySelector('nav.chapter-list a[href="#contact"]').classList.add('active');
-    contactSection.scrollIntoView({block:'start'});
-    return;
-  }
-
-  const el = document.getElementById(id);
-  if(el){
-    el.hidden = false;
-    const link = document.querySelector(`nav.chapter-list a[href="#${id}"]`);
-    if(link) link.classList.add('active');
-    smoothScrollToTop();
-    revealChapter(el);
-  }
-};
-
-
-
-  </script>
 </body>
 </html>
