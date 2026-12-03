@@ -1,0 +1,8 @@
+/* Added by tools/build_pages.py: share bar and stand-alone chapter pages */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:44px 0 0;padding-top:18px;border-top:1px solid var(--rule);font:500 14px Inter,system-ui,sans-serif}
+.share .lbl{color:var(--muted);margin-right:4px}
+.share a,.share button{font:600 14px Inter,system-ui,sans-serif;text-decoration:none;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center}
+.share a:hover,.share button:hover{border-color:var(--ink)}
+.share+.pn,.share+.rel{margin-top:28px}
+.full{font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 28px}
+.full a{color:var(--red)}
