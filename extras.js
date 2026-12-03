@@ -19,6 +19,14 @@
     var u=b.getAttribute('data-copy'),done=function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},2000)};
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u);
   });
+  // Visitor counting (GoatCounter: no cookies, no personal data). Each chapter counts as its own page.
+  window.goatcounter={no_onload:true};
+  var gcLast;
+  function gcCount(){var h=location.hash,p=location.pathname+(h&&h!=='#home'&&h!=='#'?h.replace(/^#chronicle\/.*/,'#chronicle'):'');
+    if(p===gcLast||!window.goatcounter.count)return;gcLast=p;window.goatcounter.count({path:p})}
+  var gcs=document.createElement('script');gcs.async=true;gcs.src='https://gc.zgo.at/count.js';gcs.setAttribute('data-goatcounter','https://palestinitis.goatcounter.com/count');
+  gcs.onload=function(){setTimeout(gcCount,50)};document.head.appendChild(gcs);
+  ['hashchange','popstate','click'].forEach(function(ev){window.addEventListener(ev,function(){setTimeout(gcCount,50)})});
   if(document.body.dataset.page)return; // stand-alone page: bar is built in
   // Full book (index.html): add a share bar to the Preface, chapters and case histories
   document.querySelectorAll('section.view[id^="v-ch-"],section.view[id^="v-story-"],#v-preface').forEach(function(sec){
