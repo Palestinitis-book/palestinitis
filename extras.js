@@ -45,3 +45,28 @@
   if(m){history.replaceState(null,'',location.pathname);var a=document.createElement('a');a.href='#chronicle';a.dataset.target=decodeURIComponent(m[1]);a.hidden=true;document.body.appendChild(a);a.click();a.remove()}
   retitle();
 })();
+
+// Footnotes: tap a number to read the note in a pop-up, instead of jumping to the end of the chapter.
+(function(){
+  var sheet=null,last=null;
+  function close(){if(sheet){sheet.remove();sheet=null;if(last)last.focus({preventScroll:true})}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('sup.ref a');
+    if(!a){if(sheet&&!e.target.closest('.fn-sheet'))close();return}
+    var tid=a.dataset.target||((a.getAttribute('href')||'').indexOf('#ref-')===0?a.getAttribute('href').slice(1):'');var li=tid&&document.getElementById(tid);if(!li)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    close();last=a;
+    sheet=document.createElement('div');sheet.className='fn-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Reference '+a.textContent);
+    var body=li.cloneNode(true);body.removeAttribute('id');body.removeAttribute('class');
+    var up=body.querySelector('.up');if(up)up.remove();
+    var h=document.createElement('div');h.className='fn-h';h.innerHTML='<span>Reference '+a.textContent+'</span><button type="button">Close</button>';
+    h.querySelector('button').onclick=close;
+    var all=document.createElement('a');all.href=a.getAttribute('href');all.className='fn-all';all.textContent='See all references';
+    all.addEventListener('click',function(ev){ev.preventDefault();close();li.scrollIntoView({block:'center'});li.classList.add('hl')});
+    var d=document.createElement('div');while(body.firstChild)d.appendChild(body.firstChild);
+    sheet.appendChild(h);sheet.appendChild(d);sheet.appendChild(all);
+    document.body.appendChild(sheet);sheet.querySelector('button').focus({preventScroll:true});
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('hashchange',close);
+})();
