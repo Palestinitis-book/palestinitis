@@ -70,3 +70,6 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   window.addEventListener('hashchange',close);
 })();
+
+/* member-note */
+(function(){function add(){document.querySelectorAll('.pn').forEach(function(pn){var p=pn.previousElementSibling;if(p&&p.classList.contains('member-note'))return;var n=document.createElement('p');n.className='member-note sans';n.style.cssText='font-size:15px;color:var(--muted);text-align:center;margin:32px 0 12px;font-family:inherit';n.innerHTML='These books are free to read. If they matter to you, you can <a href="https://buymeacoffee.com/palestinitis/membership" target="_blank" rel="noopener">become a member</a> from £3 a month to support the writing. Thank you.';pn.parentNode.insertBefore(n,pn)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
